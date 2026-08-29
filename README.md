@@ -1,53 +1,52 @@
-# Grafana 中文文档 · grafana-cn
+![Grafana Logo (Light)](https://raw.githubusercontent.com/grafana/grafana/main/docs/logo-horizontal.png#gh-light-mode-only)
+![Grafana Logo (Dark)](https://raw.githubusercontent.com/grafana/grafana/main/docs/logo-horizontal-dark.png#gh-dark-mode-only)
 
-「暖纸 · 讯橙」——Grafana 核心文档的中文改写站,中文技术刊物风,明暗双主题。
+用于监控与可观测性的开源平台
 
-- 在线:https://grafana.ndjp.net
-- 仓库:https://github.com/bbylw/grafana-cn(push main 自动部署)
+[![License](https://img.shields.io/github/license/grafana/grafana)](https://github.com/grafana/grafana/blob/main/LICENSE)
 
-## 技术栈
+Grafana 让你可以查询、可视化、告警并理解你的指标数据，无论它们存储在何处。与团队一起创建、探索和共享仪表盘，培育数据驱动的文化：
 
-| 依赖 | 版本 | 用途 |
-| --- | --- | --- |
-| [Astro](https://astro.build) | 7.2.9 | 静态站点(内容集合 + 动态路由) |
-| TypeScript | 7.0.2 | 组件与脚本类型 |
-| Tailwind CSS | 4.3.3(`@tailwindcss/vite`) | 样式 |
-| Bun | 1.4.0 | 包管理与运行 |
-| Shiki(Astro 内置) | vitesse-light / vitesse-dark | 双主题代码高亮 |
-| @fontsource-variable | Newsreader / Inter / JetBrains Mono / Noto Serif SC | 字体自托管 |
+- **可视化：** 快速且灵活的客户端图表，提供海量配置选项。面板插件提供了多种不同的方式来可视化指标与日志。
+- **动态仪表盘：** 通过模板变量创建动态且可复用的仪表盘，模板变量会以下拉框的形式出现在仪表盘顶部。
+- **探索指标：** 通过即席查询和动态下钻来探索你的数据。使用分屏视图并排比较不同的时间范围、查询和数据源。
+- **探索日志：** 体验从指标切换到日志的神奇之处，且标签过滤器会被保留。快速搜索所有日志或实时流式查看。
+- **告警：** 以可视化的方式为你最重要的指标定义告警规则。Grafana 会持续进行评估，并向 Slack、PagerDuty、VictorOps、OpsGenie 等系统发送通知。
+- **混合数据源：** 在同一个图表中混合不同的数据源！你可以按查询指定数据源，即使自定义数据源也同样适用。
 
-## 常用命令
+## 快速开始
 
-```sh
-bun install            # 安装依赖
-bun run dev            # 开发服务器(可用 --background 后台模式)
-bun run build          # 构建到 dist/
-bun run preview        # 预览构建产物
-bun run scripts/check-links.ts        # 内链校验
-bun run scripts/fix-punct.ts "src/content/docs/**/*.md"  # 中文标点规范化
-```
+- [获取 Grafana](https://grafana.com/get)
+- [安装指南](https://grafana.com/docs/grafana/latest/setup-grafana/installation/)
 
-## 结构
+不确定 Grafana 是否适合你？来 [play.grafana.org](https://play.grafana.org/) 观看 Grafana 的实际演示吧！
 
-```text
-src/
-├── content.config.ts        # 内容集合(schema: title/description/order/draft)
-├── content/docs/<栏目>/<slug>.md   # 全部文章,9 栏目 52 篇
-├── data/sections.ts         # 栏目元数据(九讲:01~09)驱动导航
-├── layouts/                 # BaseLayout / DocLayout
-├── components/              # Header / Footer / Sidebar / TOC / Stamp(定制标识)
-├── pages/                   # 首页 / docs 动态路由 / 404
-└── styles/global.css        # 「暖纸·讯橙」token + .doc-prose 排版
-docs-authoring.md            # 写作规范与全站文章清单(新增文章先读它)
-```
+## 文档
 
-## 设计要点
+Grafana 文档可在 [grafana.com/docs](https://grafana.com/docs/) 查阅。
 
-- 暖纸底 + 方格纸纹,墨色取 Grafana 深夜蓝,强调色为讯橙 `#F46800`,辅以暮蓝与火羽黄。
-- 品牌标识为定制「讯焰印」SVG(墨蓝方印 + 上升信号线 + 火羽点),不使用官方图形商标;favicon 带显式宽高。
-- 明暗共用 CSS 变量,`.dark` 整体翻转,`index` 前置脚本防闪白;代码高亮随主题切换。
-- 栏目编号用 01~09 阿拉伯数字(用户反馈:不用壹贰叁大写数字与罗马数字,避免阅读门槛),配四角括号装饰(corner-marks)与描边数字水印。
+本仓库维护的中文文档站:https://grafana.ndjp.net(源码与写作规范见 [PROJECT.md](PROJECT.md)、[docs-authoring.md](docs-authoring.md))。
 
-## 内容
+## 贡献
 
-依据 [grafana.com/docs](https://grafana.com/docs/) 最新结构(Overview/Learn)整理的中文改写,以 Grafana 12.x 为基准;非逐句翻译,内容版权归 Grafana Labs。新增/修订文章请遵循 `docs-authoring.md`。
+如果你有意参与 Grafana 项目：
+
+- 先阅读[贡献指南](https://github.com/grafana/grafana/blob/HEAD/CONTRIBUTING.md)。
+- 在我们的[开发者指南](https://github.com/grafana/grafana/blob/HEAD/contribute/developer-guide.md)中了解如何搭建本地开发环境。
+- 浏览我们的[初学者友好议题](https://github.com/grafana/grafana/issues?q=is%3Aopen+is%3Aissue+label%3A%22beginner+friendly%22)。
+- 查阅我们的[样式指南与 Storybook](https://developers.grafana.com/ui/latest/index.html)。
+
+> 欢迎在我们的[反馈问卷](https://gra.fan/ome)中分享你的贡献体验，帮助我们持续改进。
+
+## 参与社区
+
+- 关注 [@grafana on X（原 Twitter）](https://x.com/grafana/)。
+- 阅读并订阅 [Grafana 博客](https://grafana.com/blog/)。
+- 如果你有具体问题，可以查看我们的[讨论论坛](https://community.grafana.com/)。
+- 如需一般性讨论，欢迎加入我们的[官方 Slack](https://slack.grafana.com) 团队。
+
+本项目使用 [BrowserStack](https://www.browserstack.com/) 进行测试。
+
+## 许可证
+
+Grafana 基于 [AGPL-3.0-only](https://github.com/grafana/grafana/blob/main/LICENSE) 许可证分发。关于 Apache-2.0 例外情况，请参阅 [LICENSING.md](https://github.com/grafana/grafana/blob/HEAD/LICENSING.md)。
