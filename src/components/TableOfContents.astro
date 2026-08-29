@@ -1,5 +1,5 @@
 ---
-/** 右侧「本篇目录」:h2 一级、h3 缩进 */
+/** 右侧「本篇目录」:h2 一级、h3 缩进,滚动联动高亮 */
 export interface Heading {
   depth: number;
   slug: string;
@@ -14,19 +14,21 @@ const relevant = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 {
   relevant.length > 0 && (
-    <aside class="hidden w-52 shrink-0 xl:block">
-      <div class="sticky top-20 font-sans text-sm">
+    <aside class="doc-toc hidden w-52 shrink-0 xl:block">
+      <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-8 font-sans text-sm">
         <p class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-muted">
-          <span class="inline-block h-px w-4 bg-flame"></span>
+          <span class="inline-block h-px w-4 bg-flame" />
           本篇目录
         </p>
-        <ul class="space-y-1 border-l border-line-faint">
+        <ul class="border-l border-line-faint">
           {relevant.map((h) => (
             <li>
               <a
                 href={`#${h.slug}`}
+                data-toc-link
+                data-target={h.slug}
                 class:list={[
-                  '-ml-px block border-l py-0.5 leading-snug text-muted transition-colors hover:border-flame hover:text-flame-deep',
+                  'toc-link -ml-px block border-l py-1 leading-snug text-muted hover:border-flame/60 hover:text-flame-deep',
                   h.depth === 2 ? 'pl-3 font-serif font-semibold text-ink-soft' : 'pl-7 text-[0.85em]',
                 ]}
               >
@@ -35,7 +37,57 @@ const relevant = headings.filter((h) => h.depth === 2 || h.depth === 3);
             </li>
           ))}
         </ul>
+        <a href="#top" class="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-widest text-muted transition-colors hover:text-flame-deep">
+          ↑ 回到顶部
+        </a>
       </div>
     </aside>
   )
 }
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  if (links.length) {
+    const map = new Map<string, HTMLAnchorElement>();
+    const targets: HTMLElement[] = [];
+    for (const link of links) {
+      const id = link.dataset.target!;
+      const el = document.getElementById(id);
+      if (el) {
+        map.set(id, link);
+        targets.push(el);
+      }
+    }
+
+    let current: string | null = null;
+    const setActive = (id: string | null) => {
+      if (id === current) return;
+      current = id;
+      for (const [key, link] of map) link.dataset.active = String(key === id);
+    };
+
+    // 取「已滚过标题线」的最后一个作为当前节;未进入正文前不高亮
+    const update = () => {
+      const line = 140;
+      let active: string | null = null;
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top <= line) active = el.id;
+        else break;
+      }
+      if (!active) setActive(null);
+      else setActive(active);
+    };
+
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+</script>

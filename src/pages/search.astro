@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const suggestions = ['Prometheus', 'Helm', '告警规则', '模板变量', 'RBAC', 'Provisioning', 'Loki', '升级'];
+---
+
+<BaseLayout title="搜索" description="在 Grafana 中文文档全站 52 篇文章中搜索标题、导语与正文。">
+  <main class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <p class="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-muted">SEARCH · 全站检索</p>
+    <h1 class="font-serif text-4xl font-bold text-ink sm:text-5xl">找点什么</h1>
+    <p class="mt-3 text-ink-soft">在标题、导语与正文中匹配;按 <kbd class="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-ink">/</kbd> 聚焦输入框,<kbd class="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-ink">↑ ↓</kbd> 选择,<kbd class="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-ink">Enter</kbd> 打开。</p>
+
+    <div class="relative mt-8">
+      <svg class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        id="q"
+        type="search"
+        autocomplete="off"
+        placeholder="例如:Prometheus、告警、Helm、变量…"
+        aria-label="搜索文档"
+        class="w-full rounded-xl border-2 border-line bg-panel py-3.5 pr-24 pl-12 font-sans text-base text-ink placeholder:text-muted focus:border-flame focus:outline-none"
+      />
+      <span id="count" class="absolute top-1/2 right-4 -translate-y-1/2 font-mono text-xs text-muted"></span>
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-2 font-sans text-xs">
+      <span class="py-1 text-muted">试试:</span>
+      {suggestions.map((s) => <button type="button" data-suggest class="cursor-pointer rounded-full border border-line bg-panel px-3 py-1 text-ink-soft transition-colors hover:border-flame hover:text-flame-deep">{s}</button>)}
+    </div>
+
+    <ul id="results" class="mt-8 space-y-3 font-sans"></ul>
+
+    <div id="empty" class="mt-10 text-center">
+      <p class="font-serif text-2xl font-bold text-ink">九讲 · 五十二篇</p>
+      <p class="mt-2 text-sm text-muted">输入关键词开始检索,或从上方推荐词入手。</p>
+    </div>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  /* 结果项由脚本动态创建,需全局作用域 */
+  #results mark {
+    background: var(--spark-bg);
+    color: var(--ink);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+  #results li[data-sel='true'] a {
+    border-color: var(--flame);
+    background: color-mix(in srgb, var(--flame) 6%, var(--panel));
+  }
+</style>
+
+<script>
+  type Item = { t: string; d: string; u: string; s: string; n: string; b: string };
+
+  const input = document.getElementById('q') as HTMLInputElement | null;
+  const list = document.getElementById('results');
+  const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  let index: Item[] = [];
+  let results: { item: Item; score: number }[] = [];
+  let sel = -1;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const mark = (s: string, q: string) => {
+    const i = s.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return esc(s);
+    return `${esc(s.slice(0, i))}<mark>${esc(s.slice(i, i + q.length))}</mark>${esc(s.slice(i + q.length))}`;
+  };
+  const snippet = (body: string, q: string) => {
+    const i = body.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return esc(body.slice(0, 90)) + '…';
+    const start = Math.max(0, i - 40);
+    const text = (start > 0 ? '…' : '') + body.slice(start, start + 130) + (start + 130 < body.length ? '…' : '');
+    return mark(text, q);
+  };
+
+  const render = (q: string) => {
+    if (!list) return;
+    list.innerHTML = '';
+    if (!q) {
+      results = [];
+      sel = -1;
+      if (count) count.textContent = '';
+      empty?.classList.remove('hidden');
+      return;
+    }
+    empty?.classList.add('hidden');
+
+    results = index
+      .map((item) => {
+        const lq = q.toLowerCase();
+        const title = item.t.toLowerCase().includes(lq) ? 10 : 0;
+        const desc = item.d.toLowerCase().includes(lq) ? 4 : 0;
+        const hits = item.b.toLowerCase().split(lq).length - 1;
+        const score = title + desc + (item.s.toLowerCase().includes(lq) ? 3 : 0) + hits;
+        return { item, score };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 30);
+
+    if (count) count.textContent = results.length ? `${results.length} 条` : '无结果';
+
+    if (results.length === 0) {
+      list.innerHTML = `<li class="corner-marks rounded-lg border border-line bg-panel p-6 text-sm text-muted">没找到「${esc(q)}」相关内容。换个关键词,或试试上面的推荐词。</li>`;
+      return;
+    }
+
+    results.forEach((r, i) => {
+      const li = document.createElement('li');
+      li.dataset.sel = 'false';
+      li.innerHTML = `
+        <a href="${r.item.u}" class="block rounded-lg border border-line bg-panel p-4 transition-colors hover:border-flame">
+          <span class="font-mono text-[10px] tracking-widest text-flame-deep">${esc(r.item.n)} · ${esc(r.item.s)}</span>
+          <h2 class="mt-1 font-serif text-lg font-bold text-ink">${mark(r.item.t, q)}</h2>
+          <p class="mt-1 text-sm leading-relaxed text-muted">${r.item.d ? mark(r.item.d, q) : snippet(r.item.b, q)}</p>
+        </a>`;
+      li.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest('a');
+        if (!a) return;
+        e.preventDefault();
+        location.href = a.href;
+      });
+      list.appendChild(li);
+      (li as HTMLElement & { _i: number })._i = i;
+    });
+    sel = -1;
+  };
+
+  const move = (d: number) => {
+    const items = list?.querySelectorAll('li');
+    if (!items || items.length === 0) return;
+    sel = (sel + d + items.length) % items.length;
+    items.forEach((li, i) => ((li as HTMLElement).dataset.sel = String(i === sel)));
+    (items[sel] as HTMLElement).scrollIntoView({ block: 'nearest' });
+  };
+
+  const search = () => render((input?.value ?? '').trim());
+
+  input?.addEventListener('input', search);
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') {
+      const items = list?.querySelectorAll('li a');
+      if (items && items.length) {
+        e.preventDefault();
+        const target = sel >= 0 ? items[sel] : items[0];
+        location.href = (target as HTMLAnchorElement).href;
+      }
+    } else if (e.key === 'Escape') {
+      (input as HTMLInputElement).value = '';
+      search();
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-suggest]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (input) input.value = btn.textContent?.trim() ?? '';
+      search();
+      input?.focus();
+    });
+  });
+
+  // 站内任意位置按 / 快速聚焦搜索
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input && !(document.activeElement instanceof HTMLTextAreaElement)) {
+      e.preventDefault();
+      input?.focus();
+    }
+  });
+
+  fetch('/search-index.json')
+    .then((r) => r.json())
+    .then((data: Item[]) => {
+      index = data;
+      const params = new URLSearchParams(location.search).get('q');
+      if (params) {
+        if (input) input.value = params;
+        render(params.trim());
+      }
+    })
+    .catch(() => {
+      if (empty) empty.innerHTML = '<p class="text-sm text-muted">索引加载失败,请刷新重试。</p>';
+    });
+</script>

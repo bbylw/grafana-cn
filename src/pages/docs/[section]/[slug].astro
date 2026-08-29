@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DocLayout from '../../../layouts/DocLayout.astro';
-import { sectionOf, toLite, flatOrder, type DocsEntryLite } from '../../../data/sections';
+import { sectionOf, toLite, flatOrder, type DocsEntryLite, type NavLink } from '../../../data/sections';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs', ({ data }) => !data.draft);
@@ -19,8 +19,11 @@ const lite: DocsEntryLite[] = all.map(toLite);
 const ordered = flatOrder(lite);
 const me = toLite(entry);
 const idx = ordered.findIndex((e) => e.id === me.id);
-const prev = idx > 0 ? ordered[idx - 1] : null;
-const next = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : null;
+
+const link = (e?: DocsEntryLite): NavLink | null =>
+  e ? { title: e.title, url: e.url, kicker: `${sectionOf(e.section).num} · ${sectionOf(e.section).zh}` } : null;
+const prev = idx > 0 ? link(ordered[idx - 1]) : null;
+const next = idx >= 0 && idx < ordered.length - 1 ? link(ordered[idx + 1]) : null;
 
 const meta = sectionOf(me.section);
 const tocHeadings = (headings ?? []).map((h: { depth: number; text: string; slug?: string; id?: string }) => ({
@@ -28,19 +31,49 @@ const tocHeadings = (headings ?? []).map((h: { depth: number; text: string; slug
   text: h.text,
   slug: h.slug ?? h.id ?? '',
 }));
+
+// 阅读时长估算:去掉代码块后按 400 字/分钟
+const plain = (entry.body ?? '')
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/[#>*`_\-\[\]()|]/g, ' ');
+const cjk = (plain.match(/[\u4e00-\u9fa5]/g) ?? []).length;
+const words = (plain.match(/[A-Za-z0-9]+/g) ?? []).length;
+const minutes = Math.max(1, Math.round(cjk / 400 + words / 220));
 ---
 
-<DocLayout title={me.title} description={me.description} section={me.section} entries={lite} activeSlug={me.slug} headings={tocHeadings} prev={prev} next={next}>
+<DocLayout
+  title={me.title}
+  description={me.description}
+  section={me.section}
+  entries={lite}
+  activeSlug={me.slug}
+  headings={tocHeadings}
+  prev={prev}
+  next={next}
+>
   <header class="mb-10">
-    <p class="mb-3 flex flex-wrap items-center gap-2 font-sans text-xs tracking-wide">
-      <a href={`/docs/${meta.slug}/`} class="flex items-center gap-2 rounded-full border border-flame/40 bg-panel px-3 py-1 font-semibold text-flame-deep transition-colors hover:border-flame hover:bg-spark-bg">
+    <p class="mb-4 flex flex-wrap items-center gap-2 font-sans text-xs">
+      <a
+        href={`/docs/${meta.slug}/`}
+        class="flex items-center gap-2 rounded-full border border-flame/40 bg-panel px-3 py-1 font-semibold text-flame-deep transition-colors hover:border-flame hover:bg-spark-bg"
+      >
         <span class="font-serif text-[0.8rem] font-bold tabular-nums">{meta.num}</span>
         {meta.zh}
       </a>
-      <span class="font-mono uppercase text-muted">{meta.en}</span>
+      <span class="font-mono uppercase tracking-widest text-muted">{meta.en}</span>
     </p>
+
     <h1 class="font-serif text-4xl font-bold leading-tight text-ink sm:text-[2.6rem]">{me.title}</h1>
+
     {me.description && <p class="mt-4 border-l-2 border-dusk/40 pl-4 text-lg leading-relaxed text-ink-soft italic">{me.description}</p>}
+
+    <p class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tracking-wider text-muted">
+      <span>约 {minutes} 分钟</span>
+      <span class="text-line">/</span>
+      <span>{cjk} 字</span>
+      <span class="text-line">/</span>
+      <span>GRAFANA 12.X</span>
+    </p>
   </header>
 
   <article class="doc-prose">

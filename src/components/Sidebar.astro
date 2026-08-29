@@ -9,36 +9,51 @@ interface Props {
 const { entries, activeSection, activeSlug } = Astro.props;
 ---
 
-<aside class="w-full lg:w-60 lg:shrink-0">
-  <nav aria-label="文档栏目" class="font-sans text-sm lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-8 lg:pr-2">
+<aside class="doc-aside w-full lg:w-60 lg:shrink-0">
+  <nav
+    aria-label="文档栏目"
+    class="font-sans text-sm lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-8 lg:pr-3"
+  >
+    <p class="mb-3 hidden items-center gap-2 px-3 font-mono text-[10px] uppercase tracking-[0.28em] text-muted lg:flex">
+      <span class="inline-block h-px w-3 bg-flame"></span>
+      CONTENTS
+    </p>
+
     {
       sections.map((s) => {
-        const items = entries
-          .filter((e) => e.section === s.slug)
-          .sort((a, b) => a.order - b.order);
+        const items = entries.filter((e) => e.section === s.slug).sort((a, b) => a.order - b.order);
         const active = s.slug === activeSection;
         return (
-          <div class:list={[{ 'hidden lg:block': !active }]}>
+          <div class:list={['mb-0.5', { 'hidden lg:block': !active }]}>
             <a
               href={`/docs/${s.slug}/`}
+              aria-current={active ? 'true' : undefined}
               class:list={[
-                'group flex items-baseline gap-2.5 border-l-2 px-3 py-1.5 transition-colors',
+                'group flex items-baseline gap-2.5 rounded-md border-l-2 px-3 py-1.5 transition-colors',
                 active
                   ? 'border-flame bg-panel font-semibold text-ink'
-                  : 'border-line-faint text-ink-soft hover:border-flame/50 hover:text-flame-deep',
+                  : 'border-line-faint text-ink-soft hover:border-flame/50 hover:bg-panel/60 hover:text-flame-deep',
               ]}
             >
-              <span class:list={['font-serif text-[0.8rem] font-bold tabular-nums', active ? 'text-flame' : 'text-muted group-hover:text-flame']}>
+              <span
+                class:list={[
+                  'font-serif text-[0.8rem] font-bold tabular-nums',
+                  active ? 'text-flame' : 'text-muted group-hover:text-flame',
+                ]}
+              >
                 {s.num}
               </span>
-              <span>{s.zh}</span>
+              <span class="flex-1">{s.zh}</span>
+              <span class="font-mono text-[10px] text-muted tabular-nums">{items.length}</span>
             </a>
+
             {active && items.length > 0 && (
-              <ul class="mb-2 ml-6 border-l border-line-faint">
+              <ul class="mt-1 mb-2 ml-6 border-l border-line-faint">
                 {items.map((e) => (
                   <li>
                     <a
                       href={e.url}
+                      aria-current={e.slug === activeSlug ? 'page' : undefined}
                       class:list={[
                         '-ml-px block border-l-2 py-1 pr-2 pl-3 leading-snug transition-colors',
                         e.slug === activeSlug

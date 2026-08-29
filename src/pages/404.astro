@@ -1,18 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Stamp from '../components/Stamp.astro';
+import { sections } from '../data/sections';
 ---
 
-<BaseLayout title="404 · 此路不通 · Grafana">
-  <main class="mx-auto flex max-w-3xl flex-col items-center px-4 py-28 text-center">
+<BaseLayout title="404 · 此页暂无数据" description="页面不存在,返回 Grafana 中文文档首页或从九讲栏目重新出发。">
+  <main class="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:py-28">
     <Stamp size={56} class="mb-6 opacity-70" />
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-muted">HTTP 404 · NO DATA IN SERIES</p>
     <h1 class="mt-4 font-serif text-5xl font-bold text-ink">此页暂无数据</h1>
-    <p class="mt-4 leading-loose text-ink-soft">
-      就像一块没有绑定数据源的面板。检查地址,或从首页重新出发。
+    <p class="mt-4 max-w-md leading-loose text-ink-soft">
+      就像一块没有绑定数据源的面板。检查地址,或换个入口重新出发。
     </p>
-    <a href="/" class="mt-8 rounded-lg bg-flame px-6 py-3 font-sans text-sm font-semibold text-white shadow-paper transition-colors hover:bg-flame-deep dark:text-[#14151f]">
-      返回首页
-    </a>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-4 font-sans text-sm">
+      <a href="/" class="rounded-lg bg-flame px-6 py-3 font-semibold text-white shadow-paper transition-all hover:-translate-y-0.5 hover:bg-flame-deep dark:text-[#14151f]">
+        返回首页
+      </a>
+      <a href="/search/" class="rounded-lg border-2 border-ink/70 px-6 py-[0.65rem] font-semibold text-ink transition-colors hover:border-flame hover:text-flame-deep">
+        全站搜索
+      </a>
+    </div>
+
+    <div class="mt-14 w-full">
+      <p class="mb-4 font-mono text-[11px] tracking-[0.25em] text-muted">九讲栏目</p>
+      <div class="grid grid-cols-2 gap-2 font-sans text-sm sm:grid-cols-3">
+        {
+          sections.map((s) => (
+            <a
+              href={`/docs/${s.slug}/`}
+              class="group flex items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2.5 text-left transition-colors hover:border-flame"
+            >
+              <span class="font-serif text-[0.8rem] font-bold text-flame tabular-nums">{s.num}</span>
+              <span class="truncate text-ink-soft group-hover:text-flame-deep">{s.zh}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
   </main>
 </BaseLayout>

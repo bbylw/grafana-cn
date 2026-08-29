@@ -11,8 +11,17 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  /** 是否为文章页(启用正文增强脚本所需的类名由页面自己加) */
+  ogType?: 'website' | 'article';
 }
-const { title, description = 'Grafana 开源监控与可观测性平台的系统化文档:安装、配置、数据源、仪表盘、探索与告警。' } = Astro.props;
+const {
+  title,
+  description = 'Grafana 开源监控与可观测性平台的系统化中文文档:安装、配置、数据源、仪表盘、探索与告警。',
+  ogType = 'website',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname.replace(/\/{2,}/g, '/'), Astro.site ?? Astro.url).href;
+const fullTitle = title.includes('Grafana') ? title : `${title} · Grafana 中文文档`;
 ---
 
 <!doctype html>
@@ -23,7 +32,21 @@ const { title, description = 'Grafana 开源监控与可观测性平台的系统
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f4eee1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14151f" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Grafana 中文文档" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <title>{fullTitle}</title>
     <script is:inline>
       (() => {
         try {
@@ -35,19 +58,115 @@ const { title, description = 'Grafana 开源监控与可观测性平台的系统
     </script>
   </head>
   <body class="min-h-screen">
-    <Header />
-    <slot />
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <slot name="header">
+      <Header />
+    </slot>
+
+    <div id="main">
+      <slot />
+    </div>
+
     <Footer />
-    <script is:inline>
-      (() => {
-        const btn = document.getElementById('theme-toggle');
-        btn?.addEventListener('click', () => {
-          const dark = document.documentElement.classList.toggle('dark');
+
+    <button id="to-top" type="button" aria-label="回到顶部" class="no-print fixed right-4 bottom-4 z-30 flex size-11 translate-y-4 cursor-pointer items-center justify-center rounded-full border border-line bg-panel text-ink-soft opacity-0 shadow-paper transition-all hover:border-flame hover:text-flame lg:right-8 lg:bottom-8">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5m0 0-6 6m6-6 6 6" />
+      </svg>
+    </button>
+
+    <script>
+      /* ---------------- 回到顶部 ---------------- */
+      const toTop = document.getElementById('to-top');
+      const toggleTop = () => {
+        const show = window.scrollY > 700;
+        toTop?.classList.toggle('opacity-0', !show);
+        toTop?.classList.toggle('translate-y-4', !show);
+      };
+      toTop?.addEventListener('click', () =>
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
+      );
+
+      /* ---------------- 正文增强 ---------------- */
+      const prose = document.querySelector('.doc-prose');
+
+      // 1. 标题锚点
+      prose?.querySelectorAll<HTMLElement>(':is(h2, h3)[id]').forEach((h) => {
+        if (h.querySelector('.heading-anchor')) return;
+        const a = document.createElement('a');
+        a.className = 'heading-anchor';
+        a.href = `#${h.id}`;
+        a.textContent = '#';
+        a.setAttribute('aria-label', `链接到「${h.textContent?.replace('#', '').trim() ?? ''}」`);
+        h.appendChild(a);
+      });
+
+      // 2. 外链新窗口打开
+      prose?.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+        if (a.host === location.host) return;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      });
+
+      // 3. 「注意」开头的引用块改为警示配色
+      prose?.querySelectorAll<HTMLElement>('blockquote').forEach((b) => {
+        if (/^\s*注意/.test(b.textContent ?? '')) b.classList.add('is-warn');
+      });
+
+      // 4. 表格包一层横向滚动容器
+      document.querySelectorAll('.doc-prose table').forEach((table) => {
+        if (table.parentElement?.classList.contains('table-scroll')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        table.replaceWith(wrap);
+        wrap.appendChild(table);
+      });
+
+      // 5. 代码块复制按钮
+      document.querySelectorAll('pre').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-wrap')) return;
+        const code = pre.querySelector('code');
+        if (!code) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'code-wrap';
+        pre.replaceWith(wrap);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.setAttribute('aria-label', '复制代码');
+        btn.innerHTML =
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span>';
+        btn.addEventListener('click', async () => {
+          const text = code.textContent ?? '';
+          const label = btn.querySelector('span');
           try {
-            localStorage.setItem('gcn-theme', dark ? 'dark' : 'light');
-          } catch {}
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          if (label) label.textContent = '已复制';
+          btn.style.color = 'var(--flame-deep)';
+          setTimeout(() => {
+            if (label) label.textContent = '复制';
+            btn.style.color = '';
+          }, 1600);
         });
-      })();
+        wrap.appendChild(btn);
+      });
+
+      window.addEventListener('scroll', toggleTop, { passive: true });
+      toggleTop();
     </script>
   </body>
 </html>

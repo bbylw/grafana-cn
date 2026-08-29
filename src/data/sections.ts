@@ -26,6 +26,13 @@ export function sectionOf(slug: string): SectionMeta {
   return hit;
 }
 
+/** 上一页/下一页链接(文章页与栏目页共用) */
+export interface NavLink {
+  title: string;
+  url: string;
+  kicker?: string;
+}
+
 export interface DocsEntryLite {
   id: string;
   section: string;

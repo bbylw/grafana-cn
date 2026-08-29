@@ -1,0 +1,122 @@
+---
+import { sections, type DocsEntryLite } from '../data/sections';
+
+interface Props {
+  entries: DocsEntryLite[];
+  activeSection: string;
+  activeSlug?: string;
+}
+const { entries, activeSection, activeSlug } = Astro.props;
+---
+
+<div id="doc-drawer" class="no-print fixed inset-0 z-50 lg:hidden" hidden>
+  <div data-drawer-close class="drawer-backdrop absolute inset-0 bg-ink/40 opacity-0 backdrop-blur-sm"></div>
+
+  <div
+    class="drawer-panel absolute inset-y-0 left-0 flex w-[86%] max-w-xs -translate-x-full flex-col border-r border-line bg-paper shadow-paper-lg"
+    role="dialog"
+    aria-modal="true"
+    aria-label="文档目录"
+  >
+    <div class="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
+      <p class="font-mono text-xs tracking-[0.25em] text-muted">CONTENTS</p>
+      <button data-drawer-close type="button" aria-label="关闭目录" class="flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-panel text-ink-soft transition-colors hover:border-flame hover:text-flame">
+        <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label="移动端文档目录" class="flex-1 overflow-y-auto overscroll-contain px-3 py-4 font-sans text-sm">
+      {
+        sections.map((s) => {
+          const items = entries.filter((e) => e.section === s.slug).sort((a, b) => a.order - b.order);
+          const active = s.slug === activeSection;
+          return (
+            <details class="mb-1 rounded-lg" open={active}>
+              <summary class="flex cursor-pointer list-none items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-panel [&::-webkit-details-marker]:hidden">
+                <span class:list={['font-serif text-[0.8rem] font-bold tabular-nums', active ? 'text-flame' : 'text-muted']}>{s.num}</span>
+                <span class:list={['flex-1', active ? 'font-semibold text-ink' : 'text-ink-soft']}>{s.zh}</span>
+                <svg class="size-3.5 shrink-0 text-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <ul class="mt-1 mb-2 ml-4 border-l border-line-faint pl-1">
+                {items.map((e) => (
+                  <li>
+                    <a
+                      href={e.url}
+                      data-drawer-close
+                      class:list={[
+                        '-ml-px block border-l-2 py-1.5 pr-2 pl-3 leading-snug transition-colors',
+                        e.slug === activeSlug
+                          ? 'border-flame font-semibold text-flame-deep'
+                          : 'border-transparent text-muted hover:border-flame/40 hover:text-ink',
+                      ]}
+                    >
+                      {e.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })
+      }
+    </nav>
+
+    <div class="shrink-0 border-t border-line px-4 py-3 font-mono text-[11px] tracking-widest text-muted">
+      QUERY · VISUALIZE · ALERT
+    </div>
+  </div>
+</div>
+
+<style>
+  details[open] > summary svg {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script>
+  const drawer = document.getElementById('doc-drawer');
+  const toggle = document.getElementById('nav-toggle');
+  if (drawer && toggle) {
+    const panel = drawer.querySelector('.drawer-panel');
+    const backdrop = drawer.querySelector('.drawer-backdrop');
+    let lastFocus: HTMLElement | null = null;
+
+    const open = () => {
+      lastFocus = document.activeElement as HTMLElement;
+      drawer!.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        panel?.classList.remove('-translate-x-full');
+        backdrop?.classList.remove('opacity-0');
+      });
+      toggle.setAttribute('aria-expanded', 'true');
+      drawer!.querySelector<HTMLElement>('[data-drawer-close]')?.focus();
+    };
+
+    const close = () => {
+      panel?.classList.add('-translate-x-full');
+      backdrop?.classList.add('opacity-0');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      const done = () => {
+        drawer!.hidden = true;
+        lastFocus?.focus();
+      };
+      setTimeout(done, 260);
+    };
+
+    toggle.addEventListener('click', () => (drawer!.hidden ? open() : close()));
+    drawer.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer!.hidden) close();
+    });
+    // 视口放大到桌面尺寸时自动收起
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && !drawer!.hidden) close();
+    });
+  }
+</script>

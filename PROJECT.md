@@ -33,11 +33,15 @@ bun run scripts/fix-punct.ts "src/content/docs/**/*.md"  # 中文标点规范化
 src/
 ├── content.config.ts        # 内容集合(schema: title/description/order/draft)
 ├── content/docs/<栏目>/<slug>.md   # 全部文章,9 栏目 52 篇
-├── data/sections.ts         # 栏目元数据(九讲:01~09)驱动导航
-├── layouts/                 # BaseLayout / DocLayout
-├── components/              # Header / Footer / Sidebar / TOC / Stamp(定制标识)
-├── pages/                   # 首页 / docs 动态路由 / 404
-└── styles/global.css        # 「暖纸·讯橙」token + .doc-prose 排版
+├── data/sections.ts         # 栏目元数据(九讲:01~09)驱动导航 + NavLink 类型
+├── layouts/                 # BaseLayout(壳/SEO/增强脚本) / DocLayout(三栏文档页)
+├── components/              # Header / Footer / Sidebar / TableOfContents
+│                            # MobileNav(移动端抽屉) / Stamp(定制标识)
+├── pages/                   # 首页 / search 搜索页 / docs 动态路由 / 404
+│   ├── search-index.json.ts # 构建期生成的全文检索索引(零依赖)
+│   └── sitemap.xml.ts       # 构建期生成的 sitemap(零依赖)
+├── styles/global.css        # 「暖纸·讯橙」token + .doc-prose 排版
+public/robots.txt            # 指向 /sitemap.xml
 docs-authoring.md            # 写作规范与全站文章清单(新增文章先读它)
 ```
 
@@ -47,6 +51,15 @@ docs-authoring.md            # 写作规范与全站文章清单(新增文章先
 - 品牌标识为定制「讯焰印」SVG(墨蓝方印 + 上升信号线 + 火羽点),不使用官方图形商标;favicon 带显式宽高。
 - 明暗共用 CSS 变量,`.dark` 整体翻转,前置脚本防闪白;代码高亮随主题切换。
 - 栏目编号用 01~09 阿拉伯数字(不用大写数字/罗马数字,避免阅读门槛),配四角括号装饰(corner-marks)与描边数字水印。
+- 中文回退字体分两路:标题/正文走衬线(Noto Serif SC),UI 元素走系统无衬线(PingFang / 微软雅黑),避免界面掉进宋体。
+
+## 交互与可用性
+
+- **全站搜索** `/search/`:构建期生成 `search-index.json`,客户端匹配标题/导语/正文并高亮;`/` 聚焦、`↑↓` 选择、`Enter` 打开。
+- **响应式导航**:桌面三栏(侧栏 + 正文 + 目录);`lg` 以下侧栏收进抽屉(MobileNav,含 Esc 关闭、滚动锁定、焦点回退),目录改为可折叠 `details`。
+- **阅读辅助**:顶部阅读进度条、目录滚动联动高亮、回到顶部、标题锚点、代码块一键复制、宽表格横向滚动、外链新窗口。
+- **无障碍/输出**:跳转到主内容链接、统一 `:focus-visible` 焦点环、`aria-current`、`prefers-reduced-motion` 降级、打印样式只留正文。
+- **SEO**:canonical、OG/Twitter 卡片、按主题切换的 `theme-color`、`sitemap.xml` 与 `robots.txt`。
 
 ## 内容
 
