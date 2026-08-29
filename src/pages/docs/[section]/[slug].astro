@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocLayout from '../../../layouts/DocLayout.astro';
+import { sectionOf, toLite, flatOrder, type DocsEntryLite } from '../../../data/sections';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs', ({ data }) => !data.draft);
+  return docs.map((entry) => {
+    const [, section, ...rest] = entry.id.split('/');
+    return { params: { section, slug: rest.join('/') }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const all = await getCollection('docs', ({ data }) => !data.draft);
+const lite: DocsEntryLite[] = all.map(toLite);
+const ordered = flatOrder(lite);
+const me = toLite(entry);
+const idx = ordered.findIndex((e) => e.id === me.id);
+const prev = idx > 0 ? ordered[idx - 1] : null;
+const next = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : null;
+
+const meta = sectionOf(me.section);
+const tocHeadings = (headings ?? []).map((h: { depth: number; text: string; slug?: string; id?: string }) => ({
+  depth: h.depth,
+  text: h.text,
+  slug: h.slug ?? h.id ?? '',
+}));
+---
+
+<DocLayout title={me.title} description={me.description} section={me.section} entries={lite} activeSlug={me.slug} headings={tocHeadings} prev={prev} next={next}>
+  <header class="mb-10">
+    <p class="mb-3 flex flex-wrap items-center gap-2 font-sans text-xs tracking-wide">
+      <a href={`/docs/${meta.slug}/`} class="flex items-center gap-2 rounded-full border border-flame/40 bg-panel px-3 py-1 font-semibold text-flame-deep transition-colors hover:border-flame hover:bg-spark-bg">
+        <span class="font-serif text-[0.8rem] font-bold tabular-nums">{meta.num}</span>
+        {meta.zh}
+      </a>
+      <span class="font-mono uppercase text-muted">{meta.en}</span>
+    </p>
+    <h1 class="font-serif text-4xl font-bold leading-tight text-ink sm:text-[2.6rem]">{me.title}</h1>
+    {me.description && <p class="mt-4 border-l-2 border-dusk/40 pl-4 text-lg leading-relaxed text-ink-soft italic">{me.description}</p>}
+  </header>
+
+  <article class="doc-prose">
+    <Content />
+  </article>
+</DocLayout>

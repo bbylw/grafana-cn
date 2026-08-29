@@ -1,43 +1,50 @@
-# Astro Starter Kit: Minimal
+# Grafana 中文文档 · grafana-cn
+
+「暖纸 · 讯橙」——Grafana 核心文档的中文改写站,中文技术刊物风,明暗双主题。
+
+## 技术栈
+
+| 依赖 | 版本 | 用途 |
+| --- | --- | --- |
+| [Astro](https://astro.build) | 7.2.9 | 静态站点(内容集合 + 动态路由) |
+| TypeScript | 7.0.2 | 组件与脚本类型 |
+| Tailwind CSS | 4.3.3(`@tailwindcss/vite`) | 样式 |
+| Bun | 1.4.0 | 包管理与运行 |
+| Shiki(Astro 内置) | vitesse-light / vitesse-dark | 双主题代码高亮 |
+| @fontsource-variable | Newsreader / Inter / JetBrains Mono / Noto Serif SC | 字体自托管 |
+
+## 常用命令
 
 ```sh
-bun create astro@latest -- --template minimal
+bun install            # 安装依赖
+bun run dev            # 开发服务器(可用 --background 后台模式)
+bun run build          # 构建到 dist/
+bun run preview        # 预览构建产物
+bun run scripts/check-links.ts        # 内链校验
+bun run scripts/fix-punct.ts "src/content/docs/**/*.md"  # 中文标点规范化
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## 结构
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── content.config.ts        # 内容集合(schema: title/description/order/draft)
+├── content/docs/<栏目>/<slug>.md   # 全部文章,9 栏目 52 篇
+├── data/sections.ts         # 栏目元数据(九讲:01~09)驱动导航
+├── layouts/                 # BaseLayout / DocLayout
+├── components/              # Header / Footer / Sidebar / TOC / Stamp(定制标识)
+├── pages/                   # 首页 / docs 动态路由 / 404
+└── styles/global.css        # 「暖纸·讯橙」token + .doc-prose 排版
+docs-authoring.md            # 写作规范与全站文章清单(新增文章先读它)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 设计要点
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- 暖纸底 + 方格纸纹,墨色取 Grafana 深夜蓝,强调色为讯橙 `#F46800`,辅以暮蓝与火羽黄。
+- 品牌标识为定制「讯焰印」SVG(墨蓝方印 + 上升信号线 + 火羽点),不使用官方图形商标;favicon 带显式宽高。
+- 明暗共用 CSS 变量,`.dark` 整体翻转,`index` 前置脚本防闪白;代码高亮随主题切换。
+- 栏目编号用 01~09 阿拉伯数字(用户反馈:不用壹贰叁大写数字与罗马数字,避免阅读门槛),配四角括号装饰(corner-marks)与描边数字水印。
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 内容
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+依据 [grafana.com/docs](https://grafana.com/docs/) 最新结构(Overview/Learn)整理的中文改写,以 Grafana 12.x 为基准;非逐句翻译,内容版权归 Grafana Labs。新增/修订文章请遵循 `docs-authoring.md`。

@@ -1,0 +1,41 @@
+---
+/** 右侧「本篇目录」:h2 一级、h3 缩进 */
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: Heading[];
+}
+const { headings } = Astro.props;
+const relevant = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  relevant.length > 0 && (
+    <aside class="hidden w-52 shrink-0 xl:block">
+      <div class="sticky top-20 font-sans text-sm">
+        <p class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-muted">
+          <span class="inline-block h-px w-4 bg-flame"></span>
+          本篇目录
+        </p>
+        <ul class="space-y-1 border-l border-line-faint">
+          {relevant.map((h) => (
+            <li>
+              <a
+                href={`#${h.slug}`}
+                class:list={[
+                  '-ml-px block border-l py-0.5 leading-snug text-muted transition-colors hover:border-flame hover:text-flame-deep',
+                  h.depth === 2 ? 'pl-3 font-serif font-semibold text-ink-soft' : 'pl-7 text-[0.85em]',
+                ]}
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  )
+}

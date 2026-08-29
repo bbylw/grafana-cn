@@ -1,0 +1,31 @@
+---
+import Stamp from './Stamp.astro';
+---
+
+<footer class="mt-20 border-t border-line bg-panel/60">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+      <div>
+        <div class="flex items-center gap-3">
+          <Stamp size={30} />
+          <span class="font-serif text-xl font-bold text-ink">Grafana</span>
+        </div>
+        <p class="mt-3 max-w-md font-sans text-sm leading-relaxed text-muted">
+          「暖纸 · 讯橙」——依据 Grafana 官方文档学习整理的中文改写,内容版权归 Grafana Labs 及原作者。
+          示例代码仅作参考,请以官方最新版本为准。
+        </p>
+      </div>
+      <nav class="grid grid-cols-2 gap-x-12 gap-y-2 font-sans text-sm text-ink-soft">
+        <a class="transition-colors hover:text-flame-deep" href="https://grafana.com/" target="_blank" rel="noopener">Grafana 官网 ↗</a>
+        <a class="transition-colors hover:text-flame-deep" href="https://grafana.com/grafana/download" target="_blank" rel="noopener">下载 ↗</a>
+        <a class="transition-colors hover:text-flame-deep" href="https://play.grafana.org/" target="_blank" rel="noopener">在线演示 ↗</a>
+        <a class="transition-colors hover:text-flame-deep" href="https://community.grafana.com/" target="_blank" rel="noopener">社区论坛 ↗</a>
+        <a class="transition-colors hover:text-flame-deep" href="https://github.com/grafana/grafana" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="transition-colors hover:text-flame-deep" href="https://slack.grafana.com/" target="_blank" rel="noopener">官方 Slack ↗</a>
+      </nav>
+    </div>
+    <p class="mt-10 border-t border-line-faint pt-6 font-mono text-xs tracking-widest text-muted">
+      查询 · 可视化 · 告警 · 理解数据 —— QUERY · VISUALIZE · ALERT · UNDERSTAND
+    </p>
+  </div>
+</footer>

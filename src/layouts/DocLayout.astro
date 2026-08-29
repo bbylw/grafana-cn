@@ -1,0 +1,62 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import TableOfContents, { type Heading } from '../components/TableOfContents.astro';
+import { sectionOf, type DocsEntryLite, type SectionMeta } from '../data/sections';
+
+interface Props {
+  title: string;
+  description?: string;
+  section: string;
+  entries: DocsEntryLite[];
+  activeSlug?: string;
+  headings?: Heading[];
+  prev?: DocsEntryLite | null;
+  next?: DocsEntryLite | null;
+}
+const { title, description, section, entries, activeSlug, headings = [], prev, next } = Astro.props;
+const meta: SectionMeta = sectionOf(section);
+---
+
+<BaseLayout title={`${title} · Grafana`} description={description}>
+  <div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:flex-row">
+    <Sidebar entries={entries} activeSection={section} activeSlug={activeSlug} />
+
+    <main class="min-w-0 flex-1">
+      <slot />
+
+      <div class="mt-14 flex items-stretch gap-4 border-t border-line pt-8 font-sans">
+        {
+          prev ? (
+            <a href={prev.url} class="corner-marks group flex-1 rounded-lg border border-line bg-panel p-4 transition-colors hover:border-flame">
+              <span class="text-xs text-muted">上一篇</span>
+              <span class="mt-1 block truncate text-sm font-semibold text-ink-soft group-hover:text-flame-deep">{prev.title}</span>
+            </a>
+          ) : (
+            <div class="flex-1" />
+          )
+        }
+        {
+          next ? (
+            <a href={next.url} class="group flex flex-1 flex-col items-end rounded-lg border border-line bg-panel p-4 text-right transition-colors hover:border-flame">
+              <span class="text-xs text-muted">下一篇</span>
+              <span class="mt-1 block truncate text-sm font-semibold text-ink-soft group-hover:text-flame-deep">{next.title}</span>
+            </a>
+          ) : (
+            <div class="flex-1" />
+          )
+        }
+      </div>
+
+      <p class="mt-8 font-sans text-xs leading-relaxed text-muted">
+        本页为学习整理的中文改写,依据
+        <a class="text-flame-deep underline underline-offset-2 hover:text-flame" href="https://grafana.com/docs/grafana/latest/" target="_blank" rel="noopener">Grafana 官方文档</a>
+        最新版本编写,操作路径请以实际产品界面为准。
+      </p>
+    </main>
+
+    <TableOfContents headings={headings} />
+  </div>
+
+  <span class="sr-only">{meta.en}</span>
+</BaseLayout>

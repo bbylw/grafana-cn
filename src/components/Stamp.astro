@@ -1,0 +1,33 @@
+---
+/**
+ * 定制品牌标识「讯焰印」:墨蓝方印 + 上升信号线 + 火羽圆点。
+ * 依「暖纸·讯橙」审美重绘,不使用 Grafana 官方图形商标。
+ */
+interface Props {
+  size?: number | string;
+  class?: string;
+}
+const { size = 36, class: className = '' } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Grafana 印记"
+  class={className}
+>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="var(--ink)" />
+  <rect x="2" y="2" width="60" height="60" rx="15" stroke="var(--flame)" stroke-width="2.5" opacity="0.35" />
+  <path
+    d="M11 46 L23 31 L31 38 L43 17"
+    stroke="var(--flame)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="52.5" cy="12.5" r="5" fill="var(--spark)" />
+</svg>

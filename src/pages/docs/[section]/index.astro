@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import DocLayout from '../../../layouts/DocLayout.astro';
+import { sectionOf, toLite, entriesInSection, type DocsEntryLite } from '../../../data/sections';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs', ({ data }) => !data.draft);
+  const slugs = [...new Set(docs.map((entry) => entry.id.split('/')[1]))];
+  return slugs.map((section) => ({ params: { section } }));
+}
+
+const { section } = Astro.params as { section: string };
+const meta = sectionOf(section);
+
+const all = await getCollection('docs', ({ data }) => !data.draft);
+const lite: DocsEntryLite[] = all.map(toLite);
+const items = entriesInSection(lite, section);
+---
+
+<DocLayout title={meta.zh} description={`${meta.zh} —— ${meta.blurb}`} section={section} entries={lite}>
+  <header class="relative mb-12 overflow-hidden">
+    <span class="num-watermark pointer-events-none absolute -top-16 right-0 text-[9rem] tabular-nums">{meta.num}</span>
+    <p class="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-muted">{meta.en}</p>
+    <h1 class="font-serif text-4xl font-bold text-ink sm:text-5xl">
+      <span class="mr-3 text-flame tabular-nums">{meta.num}</span>{meta.zh}
+    </h1>
+    <p class="mt-4 text-lg text-ink-soft">{meta.blurb}</p>
+  </header>
+
+  {
+    items.length === 0 ? (
+      <p class="corner-marks rounded-lg border border-line bg-panel p-6 font-sans text-sm text-muted">
+        本栏目整理中,敬请期待。
+      </p>
+    ) : (
+      <ol class="space-y-4">
+        {items.map((e, i) => (
+          <li>
+            <a href={e.url} class="corner-marks group block rounded-lg border border-line bg-panel p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-flame hover:shadow-paper">
+              <div class="flex items-baseline gap-3">
+                <span class="font-serif text-lg font-bold text-flame/70">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-serif text-xl font-bold text-ink group-hover:text-flame-deep">{e.title}</span>
+              </div>
+              {e.description && <p class="mt-1.5 pl-9 font-sans text-sm leading-relaxed text-muted">{e.description}</p>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</DocLayout>

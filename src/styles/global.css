@@ -1,0 +1,363 @@
+@import 'tailwindcss';
+
+/* 类名式暗色:html.dark 整体翻转 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/*  暖纸 · 讯橙 —— Grafana 中文文档主题 token                          */
+/*  明暗共用变量 + @theme inline 映射,.dark 覆盖                       */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --paper: #f4eee1;        /* 暖纸底 */
+  --panel: #faf6ec;        /* 浮层/卡片 */
+  --panel-deep: #ece4d2;   /* 次级底,代码块等 */
+  --line: #d8ceb8;         /* 分隔线 */
+  --line-faint: #e4dcc8;
+
+  --ink: #1d1f2e;          /* 正文墨色(深夜蓝黑) */
+  --ink-soft: #3c3f55;
+  --muted: #77715f;        /* 暖灰,页脚/注记 */
+
+  --flame: #f46800;        /* 讯橙:Grafana 品牌主强调 */
+  --flame-deep: #b64a00;   /* 纸底可作文本/链接的深橙 */
+  --dusk: #1e2a78;         /* 暮蓝:次强调,标题装饰 */
+  --dusk-solid: #1e2a78;   /* 实心暮蓝:承载白字的按钮底色(暗色下需保持深底) */
+  --spark: #f5b800;        /* 火羽黄:高亮/标记 */
+  --spark-bg: #fbeecb;     /* 黄色高亮底 */
+
+  --grid: rgba(30, 42, 120, 0.055); /* 仪表方格纸纹 */
+  --shadow: 0 1px 2px rgba(29, 31, 46, 0.06), 0 8px 24px -12px rgba(29, 31, 46, 0.18);
+}
+
+.dark {
+  --paper: #14151f;
+  --panel: #1c1e2c;
+  --panel-deep: #232637;
+  --line: #333649;
+  --line-faint: #282b3c;
+
+  --ink: #eae5d8;
+  --ink-soft: #c4bfaf;
+  --muted: #8d8877;
+
+  --flame: #ff7a1f;
+  --flame-deep: #ff9a52;
+  --dusk: #93a3ff;
+  --dusk-solid: #33418d;
+  --spark: #ffcb3d;
+  --spark-bg: #3a3117;
+
+  --grid: rgba(147, 163, 255, 0.05);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-deep);
+  --color-line: var(--line);
+  --color-line-faint: var(--line-faint);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-flame: var(--flame);
+  --color-flame-deep: var(--flame-deep);
+  --color-dusk: var(--dusk);
+  --color-dusk-solid: var(--dusk-solid);
+  --color-spark: var(--spark);
+
+  --font-serif: 'Newsreader Variable', 'Newsreader', 'Noto Serif SC Variable', 'Noto Serif SC', 'Songti SC', serif;
+  --font-sans: 'Inter Variable', 'Inter', 'Noto Serif SC Variable', 'Noto Serif SC', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  --shadow-paper: var(--shadow);
+}
+
+/* Shiki 双主题变量映射(Astro shikiTheme 注入) */
+:root {
+  --shiki-light: inherit;
+  --shiki-dark: inherit;
+}
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/*  基底                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--flame) 28%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  装饰元件                                                           */
+/* ------------------------------------------------------------------ */
+
+/* 栏目卡/文章角的"仪表面板"四角括号 */
+.corner-marks {
+  position: relative;
+}
+.corner-marks::before,
+.corner-marks::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--flame);
+  border-style: solid;
+  pointer-events: none;
+}
+.corner-marks::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.corner-marks::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* 火焰信号点 */
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--flame);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--flame) 55%, transparent);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--flame) 55%, transparent); }
+  70% { box-shadow: 0 0 0 9px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* 大号描边数字水印 */
+.num-watermark {
+  font-family: var(--font-serif);
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--flame) 40%, transparent);
+  user-select: none;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/*  文档排版 .doc-prose(中文技术刊物风)                              */
+/* ------------------------------------------------------------------ */
+
+.doc-prose {
+  max-width: 46rem;
+}
+.doc-prose > *:first-child {
+  margin-top: 0;
+}
+
+.doc-prose h2,
+.doc-prose h3,
+.doc-prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+  scroll-margin-top: 6.5rem;
+}
+.doc-prose h2 {
+  margin-top: 3rem;
+  margin-bottom: 1.1rem;
+  font-size: 1.55rem;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--flame);
+}
+.doc-prose h3 {
+  margin-top: 2.2rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.22rem;
+}
+.doc-prose h3::before {
+  content: '◆';
+  color: var(--flame);
+  font-size: 0.72em;
+  margin-right: 0.5em;
+  vertical-align: 0.12em;
+}
+.doc-prose h4 {
+  margin-top: 1.7rem;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+.doc-prose p {
+  margin: 1.1rem 0;
+  color: var(--ink-soft);
+}
+.doc-prose strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.doc-prose a {
+  color: var(--flame-deep);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--flame-deep) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.doc-prose a:hover {
+  color: var(--flame);
+}
+
+.doc-prose ul,
+.doc-prose ol {
+  margin: 1.1rem 0;
+  padding-left: 1.6rem;
+  color: var(--ink-soft);
+}
+.doc-prose ul {
+  list-style: none;
+  padding-left: 1.35rem;
+}
+.doc-prose ul li {
+  position: relative;
+}
+.doc-prose ul li::before {
+  content: '';
+  position: absolute;
+  left: -1.05rem;
+  top: 0.78em;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--flame);
+  background: transparent;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.doc-prose ol {
+  list-style: decimal;
+  counter-reset: list-counter;
+}
+.doc-prose ol li {
+  counter-increment: list-counter;
+  list-style: none;
+  position: relative;
+}
+.doc-prose ol li::before {
+  content: counter(list-counter);
+  position: absolute;
+  left: -1.8rem;
+  top: 0.25em;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--flame-deep);
+}
+.doc-prose li {
+  margin: 0.45rem 0;
+}
+.doc-prose li > ul,
+.doc-prose li > ol {
+  margin: 0.35rem 0;
+}
+
+.doc-prose blockquote {
+  margin: 1.4rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 3px solid var(--spark);
+  background: color-mix(in srgb, var(--spark) 10%, var(--panel));
+  color: var(--ink-soft);
+  font-size: 0.95em;
+}
+.doc-prose blockquote p {
+  margin: 0.35rem 0;
+}
+
+.doc-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: color-mix(in srgb, var(--dusk) 8%, var(--panel));
+  border: 1px solid var(--line-faint);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  color: var(--ink);
+}
+
+.doc-prose pre {
+  margin: 1.4rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.doc-prose pre code {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+.doc-prose pre > code {
+  padding: 1rem 1.2rem;
+}
+
+.doc-prose table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.doc-prose th {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--dusk) 7%, var(--panel));
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.8rem;
+}
+.doc-prose td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.8rem;
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+.doc-prose tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--panel) 55%, transparent);
+}
+
+.doc-prose hr {
+  margin: 2.6rem auto;
+  width: 40%;
+  border: 0;
+  border-top: 2px dotted var(--line);
+}
+
+.doc-prose img {
+  margin: 1.4rem auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}

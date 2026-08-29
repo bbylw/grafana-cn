@@ -1,0 +1,60 @@
+---
+import { sections, type DocsEntryLite } from '../data/sections';
+
+interface Props {
+  entries: DocsEntryLite[];
+  activeSection: string;
+  activeSlug?: string;
+}
+const { entries, activeSection, activeSlug } = Astro.props;
+---
+
+<aside class="w-full lg:w-60 lg:shrink-0">
+  <nav aria-label="文档栏目" class="font-sans text-sm lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-8 lg:pr-2">
+    {
+      sections.map((s) => {
+        const items = entries
+          .filter((e) => e.section === s.slug)
+          .sort((a, b) => a.order - b.order);
+        const active = s.slug === activeSection;
+        return (
+          <div class:list={[{ 'hidden lg:block': !active }]}>
+            <a
+              href={`/docs/${s.slug}/`}
+              class:list={[
+                'group flex items-baseline gap-2.5 border-l-2 px-3 py-1.5 transition-colors',
+                active
+                  ? 'border-flame bg-panel font-semibold text-ink'
+                  : 'border-line-faint text-ink-soft hover:border-flame/50 hover:text-flame-deep',
+              ]}
+            >
+              <span class:list={['font-serif text-[0.8rem] font-bold tabular-nums', active ? 'text-flame' : 'text-muted group-hover:text-flame']}>
+                {s.num}
+              </span>
+              <span>{s.zh}</span>
+            </a>
+            {active && items.length > 0 && (
+              <ul class="mb-2 ml-6 border-l border-line-faint">
+                {items.map((e) => (
+                  <li>
+                    <a
+                      href={e.url}
+                      class:list={[
+                        '-ml-px block border-l-2 py-1 pr-2 pl-3 leading-snug transition-colors',
+                        e.slug === activeSlug
+                          ? 'border-flame font-semibold text-flame-deep'
+                          : 'border-transparent text-muted hover:border-flame/40 hover:text-ink',
+                      ]}
+                    >
+                      {e.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })
+    }
+  </nav>
+</aside>

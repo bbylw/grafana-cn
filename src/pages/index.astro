@@ -1,17 +1,168 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Stamp from '../components/Stamp.astro';
+import { sections, toLite, entriesInSection, type DocsEntryLite } from '../data/sections';
 
+const all = await getCollection('docs', ({ data }) => !data.draft);
+const lite: DocsEntryLite[] = all.map(toLite);
+
+const capabilities = [
+  { zh: '可视化', en: 'Visualize', desc: '快速且灵活的客户端图表,海量配置选项;面板插件提供多种可视化指标与日志的方式。' },
+  { zh: '动态仪表盘', en: 'Dynamic', desc: '以模板变量创建动态、可复用的仪表盘,变量以下拉框形式出现在仪表盘顶部。' },
+  { zh: '探索指标', en: 'Metrics', desc: '即席查询与动态下钻;分屏视图并排比较不同的时间范围、查询与数据源。' },
+  { zh: '探索日志', en: 'Logs', desc: '从指标一键切换到日志且标签过滤器保留,支持全文搜索与实时流式查看。' },
+  { zh: '告警', en: 'Alert', desc: '为最重要的指标以可视化方式定义告警规则,持续评估并通知 Slack、PagerDuty 等系统。' },
+  { zh: '混合数据源', en: 'Mix', desc: '在同一图表中混合不同数据源,按查询指定来源,自定义数据源同样适用。' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Grafana · 开源监控与可观测性平台">
+  <main>
+    <!-- 刊头 -->
+    <section class="border-b border-line">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 font-mono text-[11px] tracking-widest text-muted sm:px-6">
+        <span class="flex items-center gap-2"><span class="pulse-dot"></span>GRAFANA</span>
+        <span class="hidden md:inline">QUERY · VISUALIZE · ALERT · UNDERSTAND</span>
+        <span>社区整理 · 依据官方最新版</span>
+      </div>
+    </section>
+
+    <!-- 封面 -->
+    <section class="relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+        <div>
+          <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-flame/40 bg-panel px-4 py-1 font-sans text-xs font-semibold text-flame-deep">
+            用于监控与可观测性的开源平台
+          </p>
+          <h1 class="font-serif text-[3.4rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-[4.6rem]">
+            Grafana
+          </h1>
+          <p class="mt-4 font-serif text-2xl font-bold text-dusk sm:text-3xl">
+            查询、可视化、告警<span class="text-flame">并理解</span>你的指标数据
+          </p>
+          <p class="mt-6 max-w-xl text-base leading-loose text-ink-soft">
+            无论数据存储在何处,Grafana 都能让你把它们变成仪表盘与告警。与团队一起创建、探索和共享仪表盘,培育数据驱动的文化。本文档站以中文系统梳理官方核心文档,从安装到告警,一次读透。
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4 font-sans text-sm">
+            <a href="/docs/intro/what-is-grafana/" class="rounded-lg bg-flame px-6 py-3 font-semibold text-white shadow-paper transition-all hover:-translate-y-0.5 hover:bg-flame-deep dark:text-[#14151f]">
+              开始阅读 →
+            </a>
+            <a href="/docs/install/docker/" class="rounded-lg border-2 border-ink/70 px-6 py-[0.65rem] font-semibold text-ink transition-all hover:border-flame hover:text-flame-deep">
+              Docker 五分钟装好
+            </a>
+          </div>
+        </div>
+
+        <div class="corner-marks relative hidden self-center rounded-2xl border border-line bg-panel p-8 shadow-paper lg:block">
+          <div class="flex items-center gap-3 border-b border-line-faint pb-4">
+            <Stamp size={40} />
+            <div>
+              <p class="font-serif text-lg font-bold text-ink">暖纸 · 讯橙</p>
+              <p class="font-mono text-[11px] tracking-wider text-muted">WARM PAPER / SIGNAL ORANGE</p>
+            </div>
+          </div>
+          <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 font-sans text-sm">
+            <div><dt class="text-xs text-muted">数据源</dt><dd class="mt-1 font-serif text-2xl font-bold text-flame">60+</dd></div>
+            <div><dt class="text-xs text-muted">核心文档栏目</dt><dd class="mt-1 font-serif text-2xl font-bold text-dusk">{sections.length} 讲</dd></div>
+            <div><dt class="text-xs text-muted">已收录文章</dt><dd class="mt-1 font-serif text-2xl font-bold text-ink">{lite.length}<span class="text-sm text-muted"> 篇</span></dd></div>
+            <div><dt class="text-xs text-muted">许可证</dt><dd class="mt-1 font-serif text-2xl font-bold text-ink">AGPL-3.0</dd></div>
+          </dl>
+          <p class="mt-6 font-sans text-xs leading-relaxed text-muted">
+            拿不准合不合适?先去 <a class="text-flame-deep underline underline-offset-2" href="https://play.grafana.org/" target="_blank" rel="noopener">play.grafana.org</a> 看实际演示。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心能力六讲 -->
+    <section class="border-y border-line bg-panel/50">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <h2 class="mb-2 font-serif text-3xl font-bold text-ink">它能做什么</h2>
+        <p class="mb-10 font-sans text-sm text-muted">Grafana 官方 README 所载的六项核心能力。</p>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            capabilities.map((c, i) => (
+              <div class="corner-marks rounded-lg border border-line bg-paper p-6 shadow-sm">
+                <p class="mb-3 font-serif text-2xl font-bold text-flame/60 tabular-nums">{String(i + 1).padStart(2, '0')}</p>
+                <h3 class="font-serif text-lg font-bold text-ink">
+                  {c.zh} <span class="ml-1 font-mono text-xs font-normal tracking-wider text-muted uppercase">{c.en}</span>
+                </h3>
+                <p class="mt-2 font-sans text-sm leading-relaxed text-ink-soft">{c.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 快速开始 -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <h2 class="mb-3 font-serif text-3xl font-bold text-ink">五分钟跑起来</h2>
+          <p class="leading-loose text-ink-soft">
+            一条命令启动 Grafana 体验版,浏览器打开 <code class="rounded border border-line bg-panel-deep px-1.5 py-0.5 font-mono text-sm">localhost:3000</code>,默认账号密码均为 <code class="rounded border border-line bg-panel-deep px-1.5 py-0.5 font-mono text-sm">admin</code>。
+          </p>
+          <p class="mt-4 font-sans text-sm text-muted">
+            更多方式见 <a class="text-flame-deep underline underline-offset-2" href="/docs/install/docker/">Docker 安装</a>、<a class="text-flame-deep underline underline-offset-2" href="/docs/install/debian/">Linux 发行版包</a> 与 <a class="text-flame-deep underline underline-offset-2" href="/docs/install/kubernetes/">Kubernetes</a>。
+          </p>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-line bg-panel-deep p-5 shadow-paper">
+          <pre class="font-mono text-sm leading-relaxed text-ink"><code>docker run -d -p 3000:3000 \
+  --name grafana \
+  grafana/grafana-oss:latest</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 栏目总览 -->
+    <section id="sections" class="border-t border-line bg-panel/50">
+      <div class="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6">
+        <h2 class="mb-2 font-serif text-3xl font-bold text-ink">九讲 · 栏目总览</h2>
+        <p class="mb-10 font-sans text-sm text-muted">按编号阅读即是一条完整学习路径;每篇均可独立查阅。</p>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            sections.map((s) => {
+              const count = entriesInSection(lite, s.slug).length;
+              return (
+                <a
+                  href={`/docs/${s.slug}/`}
+                  class="corner-marks group relative overflow-hidden rounded-lg border border-line bg-paper p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-flame hover:shadow-paper"
+                >
+                  <span class="num-watermark absolute -top-8 -right-1 text-[4.6rem] opacity-60 group-hover:opacity-100">{s.num}</span>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{s.en}</p>
+                  <h3 class="mt-1 font-serif text-xl font-bold text-ink group-hover:text-flame-deep">
+                    <span class="tabular-nums">{s.num}</span> · {s.zh}
+                  </h3>
+                  <p class="mt-2 font-sans text-sm leading-relaxed text-ink-soft">{s.blurb}</p>
+                  <p class="mt-4 font-mono text-xs text-muted">{count > 0 ? `${count} 篇` : '整理中'}</p>
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 社区 -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <div class="corner-marks rounded-2xl border border-line bg-paper p-8 shadow-sm sm:p-12">
+        <div class="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-ink">参与社区</h2>
+            <p class="mt-3 max-w-2xl leading-loose text-ink-soft">
+              Grafana 由全球社区共同建设。关注官方动态、在论坛提问、加入 Slack 讨论,或从「初学者友好议题」开始提交你的第一个 PR。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 font-sans text-sm">
+            <a href="https://grafana.com/blog/" target="_blank" rel="noopener" class="rounded-lg border border-line bg-panel px-4 py-2 text-ink-soft transition-colors hover:border-flame hover:text-flame-deep">博客</a>
+            <a href="https://community.grafana.com/" target="_blank" rel="noopener" class="rounded-lg border border-line bg-panel px-4 py-2 text-ink-soft transition-colors hover:border-flame hover:text-flame-deep">论坛</a>
+            <a href="https://slack.grafana.com/" target="_blank" rel="noopener" class="rounded-lg border border-line bg-panel px-4 py-2 text-ink-soft transition-colors hover:border-flame hover:text-flame-deep">Slack</a>
+            <a href="https://github.com/grafana/grafana" target="_blank" rel="noopener" class="rounded-lg bg-dusk-solid px-4 py-2 font-semibold text-white transition hover:brightness-125">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
