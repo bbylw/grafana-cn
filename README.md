@@ -2,6 +2,9 @@
 
 「暖纸 · 讯橙」——Grafana 核心文档的中文改写站,中文技术刊物风,明暗双主题。
 
+- 在线:https://grafana.ndjp.net
+- 仓库:https://github.com/bbylw/grafana-cn(push main 自动部署)
+
 ## 技术栈
 
 | 依赖 | 版本 | 用途 |
