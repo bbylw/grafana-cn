@@ -129,7 +129,7 @@ const picks = flatOrder(lite).slice(0, 3);
               <h2 class="font-serif text-3xl font-bold text-ink">一条读完的路径</h2>
               <p class="mt-2 font-sans text-sm text-muted">不想挑?按这 {path.length} 篇顺序读,就能从「它是什么」走到「告警与插件」。</p>
             </div>
-            <a href="/docs/intro/what-is-grafana/" class="font-sans text-sm font-semibold text-flame-deep underline underline-offset-4 transition-colors hover:text-flame">从第一篇开始 →</a>
+            <a href="/docs/intro/what-is-grafana/" class="font-sans text-sm font-semibold text-flame-deep underline underline-offset-4 transition-colors hover:text-flame">从第一篇开始</a>
           </div>
           <ol class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {path.map((e, i) => (
@@ -188,7 +188,6 @@ const picks = flatOrder(lite).slice(0, 3);
                   <p class="mt-2 flex-1 font-sans text-sm leading-relaxed text-ink-soft">{s.blurb}</p>
                   <p class="mt-4 flex items-center gap-1.5 font-mono text-xs text-muted">
                     {count > 0 ? `${count} 篇` : '整理中'}
-                    <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </p>
                 </a>
               );
