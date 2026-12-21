@@ -47,6 +47,11 @@ Grafana 文档可在 [grafana.com/docs](https://grafana.com/docs/) 查阅。
 
 本项目使用 [BrowserStack](https://www.browserstack.com/) 进行测试。
 
+## Contributors
+
+- [bbylw](https://github.com/bbylw) — 项目维护
+- [Doubao（豆包）](https://www.doubao.com/) — AI 助手，负责文档同步、技术栈升级与网站优化
+
 ## 许可证
 
 Grafana 基于 [AGPL-3.0-only](https://github.com/grafana/grafana/blob/main/LICENSE) 许可证分发。关于 Apache-2.0 例外情况，请参阅 [LICENSING.md](https://github.com/grafana/grafana/blob/HEAD/LICENSING.md)。
