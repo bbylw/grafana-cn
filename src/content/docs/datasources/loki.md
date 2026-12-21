@@ -48,5 +48,5 @@ sum by (host) (rate({app="nginx"} |= "timeout" | json [1m]))
 ## 下一步
 
 - 日志检索的操作路径，见[探索日志](/docs/explore/explore-logs/)。
-- 日志的上游数据源，见[连接 Prometheus](/docs/datasources/prometheus/)。
+- 与日志联动的指标数据源，见[连接 Prometheus](/docs/datasources/prometheus/)。
 - 用日志做告警的实战写法，见[指标与日志告警实战](/docs/alerting/in-practice/)。

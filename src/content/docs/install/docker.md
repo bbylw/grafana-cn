@@ -15,7 +15,7 @@ docker run -d \
   --name grafana \
   -p 3000:3000 \
   -v grafana-data:/var/lib/grafana \
-  grafana/grafana-oss:12.1.0
+  grafana/grafana-oss:13.4.0
 ```
 
 浏览器打开 `http://localhost:3000`，用 `admin` / `admin` 登录后立即改密。示例版本号仅为占位，实际以官方镜像仓库中的可用 tag 为准。
@@ -41,7 +41,7 @@ docker run -d \
 sudo mkdir -p /srv/grafana
 sudo chown 472:472 /srv/grafana
 docker run -d --name grafana -p 3000:3000 \
-  -v /srv/grafana:/var/lib/grafana grafana/grafana-oss:12.1.0
+  -v /srv/grafana:/var/lib/grafana grafana/grafana-oss:13.4.0
 ```
 
 ## 用环境变量完成初始化
@@ -53,7 +53,7 @@ docker run -d --name grafana -p 3000:3000 \
   -e "GF_SECURITY_ADMIN_USER=admin" \
   -e "GF_SECURITY_ADMIN_PASSWORD=ChangeMe-Str0ng" \
   -e "GF_USERS_ALLOW_SIGN_UP=false" \
-  grafana/grafana-oss:12.1.0
+  grafana/grafana-oss:13.4.0
 ```
 
 完整的命名规则与更多变量，见[环境变量覆盖配置](/docs/setup/env-vars/)。
@@ -63,7 +63,7 @@ docker run -d --name grafana -p 3000:3000 \
 ```yaml
 services:
   grafana:
-    image: grafana/grafana-oss:12.1.0
+    image: grafana/grafana-oss:13.4.0
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -85,7 +85,7 @@ volumes:
 ```bash
 docker run --rm -v grafana-data:/data -v "$PWD:/backup" \
   alpine tar czf /backup/grafana-data.tgz -C /data .
-sed -i 's/12.1.0/12.2.0/' docker-compose.yaml
+sed -i 's/13.3.0/13.4.0/' docker-compose.yaml
 docker compose pull && docker compose up -d
 ```
 

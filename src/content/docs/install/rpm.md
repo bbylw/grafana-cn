@@ -26,7 +26,7 @@ sslcacert=/etc/pki/tls/certs/ca-bundle.crt
 EOF
 ```
 
-生产环境建议把 `baseurl` 钉到具体版本线（例如 `https://rpm.grafana.com/12.1/rpm` 这类形式），避免意外跨大版本升级；具体目录结构以官方仓库为准。
+生产环境建议把 `baseurl` 钉到具体版本线（例如 `https://rpm.grafana.com/13.4/rpm` 这类形式），避免意外跨大版本升级；具体目录结构以官方仓库为准。
 
 ## 安装与启动
 
@@ -42,7 +42,7 @@ systemctl status grafana-server
 
 ```bash
 dnf list --showduplicates grafana
-sudo dnf install grafana-12.1.0
+sudo dnf install grafana-13.4.0
 ```
 
 ## firewalld 放行端口

@@ -45,6 +45,14 @@ Grafana 9 之后的告警都归属于统一告警（Unified Alerting）：不管
 5. **过滤**：静默（silence）与静音时段（mute timing）命中则直接拦截。
 6. **发送**：联系点渲染通知模板，把消息投递给 Slack、邮件或你的 Webhook 服务。
 
+## Grafana 13 的告警演进
+
+统一告警的主干没有变，13.x 的增量集中在「更好接入 Prometheus 生态」与「更可控的权限」：
+
+- **导入 Alertmanager 配置**：可将现有 Prometheus／Mimir Alertmanager 配置导入 Grafana 告警，先以只读的暂存态与现有资源并存，确认后再提升为可编辑的 Grafana 联系点、通知策略、模板与抑制规则，且不会回写原 Alertmanager。该向导在 13.x 处于公共预览，需开启 `alertingMigrationWizardUI` 功能开关。
+- **专用告警插件**：13.2 起官方为 Prometheus、Mimir 与 Loki 提供专用告警插件，把相应数据源的规则与告警工作流集中到插件内管理，适合重度 Prometheus 用户。
+- **接口与权限调整**：部分旧 Alertmanager 端点与 RBAC 权限在 13.x 发生变化，查询通知系统状态需要 `alert.notifications.system-status:read`，升级前检查依赖旧端点的自动化脚本。
+
 ## 与旧版告警的区别
 
 一句话：旧版（Legacy）告警规则嵌在面板 JSON 里、只支持部分数据源、日志告警另有一套独立系统；统一告警把规则抽成独立对象，支持全部数据源类型，并共用同一条通知链路。旧版仅存量维护，新项目一律使用统一告警。

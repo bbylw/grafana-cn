@@ -70,6 +70,16 @@ providers:
 
 > **提示：** 排障时临时在界面上手搓一个仪表盘很常见，正确姿势是立刻 **Export JSON** 存进 provisioning 目录，让临时变长期。
 
+## Git Sync：界面与 Git 仓库双向同步
+
+Grafana 13.0 起内置 **Git Sync**，适合不再满足于「导出 JSON 再提交」的团队：在仪表盘或文件夹中配置仓库后，界面保存会生成提交，Git 分支合并后也能把变更同步回实例。它支持 GitHub、GitHub Enterprise、GitLab、Bitbucket 以及通用 Git 仓库，可用 Pull Request 做评审、用分支隔离环境，也支持签名提交与文件夹无关配置等增强能力（具体选项随小版本更新）。
+
+落地时记住三条边界：
+
+- 同一文件夹不要同时交给本地文件 provisioning 与 Git Sync 接管，先在测试实例演练迁移。
+- 仓库里保存的是仪表盘与文件夹 JSON，界面上的手工保存会写回 Git；做好分支保护与凭据最小权限。
+- Git Sync 负责仪表盘层的 GitOps；数据源、告警规则等更广的声明式配置仍可继续使用下面的文件方式。
+
 ## 容器与 Kubernetes 里的用法
 
 Docker 下把整个目录挂载进去：
@@ -77,7 +87,7 @@ Docker 下把整个目录挂载进去：
 ```bash
 docker run -d --name grafana -p 3000:3000 \
   -v "$PWD/provisioning:/etc/grafana/provisioning" \
-  grafana/grafana-oss:12.1.0
+  grafana/grafana-oss:13.4.0
 ```
 
 Kubernetes 下更常见的做法是把每个 YAML 做成 ConfigMap，由官方 Helm Chart 的 sidecar 自动发现，见[Kubernetes 与 Helm 部署](/docs/install/kubernetes/)。

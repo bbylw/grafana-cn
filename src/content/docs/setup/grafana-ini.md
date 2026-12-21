@@ -42,7 +42,7 @@ sudo systemctl edit grafana-server
 sudo systemctl daemon-reload && sudo systemctl restart grafana-server
 ```
 
-> **提示：** 12.x 的启动命令是 `grafana server`；老版本发行包里的可执行文件名为 `grafana-server`。查看当前生效路径的稳妥办法：`systemctl cat grafana-server`。
+> **提示：** Grafana 13 的启动命令是 `grafana server`，旧版的 `grafana-server` 二进制命令已在 13.0 移除；`grafana-server` 仅作为 systemd 服务名保留。查看当前生效路径的稳妥办法：`systemctl cat grafana-server`。
 
 ## 关键项速查
 

@@ -20,7 +20,7 @@ kubectl logs deploy/grafana -n monitoring
 
 - **症状**：服务起不来，或起来后端口无响应、systemd 反复重启。
 - **定位**：看日志开头几行——`address already in use` 是端口冲突；`permission denied` 是数据目录属主不对；`can't parse config file` 是 ini 写坏了。
-- **解法**：`ss -lntp | grep 3000` 找到占用进程并处理；数据目录 `chown -R grafana:grafana /var/lib/grafana`；用 `grafana server -config ... -configOverrides homepath=/usr/share/grafana` 手工前台启动，报错一目了然。改配置前先跑 `grep -v '^#'` 目测语法，配置文件详解见[grafana.ini](/docs/setup/grafana-ini/)。
+- **解法**：`ss -lntp | grep 3000` 找到占用进程并处理；数据目录 `chown -R grafana:grafana /var/lib/grafana`；用 `grafana server --config=/etc/grafana/grafana.ini --homepath=/usr/share/grafana` 手工前台启动，报错一目了然。改配置前先跑 `grep -v '^#'` 目测语法，配置文件详解见[grafana.ini](/docs/setup/grafana-ini/)。从 12.x 升到 13.x 时若卡在启动，先看日志里的 `migration`：统一存储迁移与 13.4 标注表索引在大库上可能耗时较长；含废弃权限的自定义角色、仍以插件加载的 image renderer 也会报错，按[升级与回滚](/docs/install/upgrade/)逐项处理。
 
 ## 二、白屏 / 静态资源 404
 

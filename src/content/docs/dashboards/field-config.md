@@ -20,7 +20,7 @@ order: 3
 | Unit | Standard options → Unit | `reqps`、`percent (0.0-1.0)`、`bytes` 等，决定轴与数值的格式化 |
 | Min / Max | Standard options | 不填按数据自动推断；Gauge 类强烈建议手填 |
 | Decimals | Standard options | 自动或固定小数位 |
-| Thresholds | Standard options | 阈值配色，配合色阶显示模式生效 |
+| Thresholds | Standard options | 阈值配色，配合色阶显示模式生效；13.3 起支持在阈值之间插值 |
 | Legend | Legend options | Prometheus 查询可用 `{{instance}}` 模板 |
 | Tooltip | Tooltip options | Single / All 模式、排序方式、最大高度 |
 | Value mappings | Value mappings | 把 `1` 显示成 `UP`、`0` 显示成 `DOWN` |
@@ -39,7 +39,7 @@ order: 3
 
 覆盖动作（properties）里最常见的组合：`Color` + `Thresholds`、`Unit`、`Decimals`、`No value`（空值显示文案）、`Rename by field`、以及 `Filter data series`（直接把不要的系列从图上剔除）。
 
-> **提示：** 想让覆盖项按标签命中，前提是查询结果保留了标签；Prometheus 查询的 Legend 与标签格式会影响匹配，先用 **Inspect → Data** 确认字段名。
+> **提示：** 想让覆盖项按标签命中，前提是查询结果保留了标签；Prometheus 查询的 Legend 与标签格式会影响匹配，先用 **Inspect → Data** 确认字段名。面板编辑侧边栏的 **Panel styles** 还提供带实时预览的样式预设，改完阈值也能通过复制样式同步到其他面板。
 
 ## 值映射示例
 
@@ -71,7 +71,7 @@ order: 3
 ## 常见坑
 
 - **设了单位但表格列没变**：表格类可视化常需要对该列单独 override 才生效。
-- **阈值颜色不出来**：颜色要配合显示模式（如 Gradient mode、Cell background）才会显现。
+- **阈值颜色不出来**：颜色要配合显示模式（如 Gradient mode、Cell background）才会显现；需要平滑过渡时在阈值里开启插值（13.3 起）。
 - **覆盖项越加越多**：超过五六个时回头检查标准选项是不是设错了基线，或该用 transformation 重塑数据。
 
 ## 下一步

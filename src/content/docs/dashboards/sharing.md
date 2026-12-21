@@ -23,7 +23,7 @@ order: 8
 ## 导出：CSV、PNG、PDF
 
 - **CSV**：面板 **Inspect → Data → Download**，导出该面板当前的数据帧，适合丢进表格软件继续算。
-- **PNG / PDF**：**Share** 菜单中的图片与 PDF 入口，由图像渲染服务生成。自管实例默认没有渲染能力，需要另行部署 `grafana-image-renderer` 并在 `grafana.ini` 中配置 `[rendering]`。
+- **PNG / PDF**：**Share** 菜单中的图片与 PDF 入口，由独立图像渲染服务生成。自管实例默认没有渲染能力，需部署 `grafana-image-renderer`；Grafana 13.0 起已移除渲染器插件形态，必须在 `[rendering]` 中配置 `server_url` 与双方一致的 `renderer_token`，详见[日志、诊断与服务器管理](/docs/setup/logs-diagnostics/)。
 
 ## iframe 嵌入与 allow_embedding
 
@@ -42,8 +42,9 @@ org_role = Viewer
 
 ## JSON 与模板库
 
-- **导出**：**Dashboard settings → JSON** 复制完整模型；**Share → Export** 得到便于跨实例导入的 JSON。
+- **导出**：**Dashboard options** 侧边栏的 **Edit as code**／JSON 视图可复制完整模型；**Share → Export** 得到便于跨实例导入的 JSON。
 - **导入**：**Dashboards → Import** 粘贴 JSON 或填社区模板 ID，随后映射本机数据源。
+- **自定义模板**：13.4 支持在仪表盘菜单中 **保存为模板**，新建仪表盘时可从模板起步，也可把模板交给 Assistant 调整（部分能力为公共预览）。
 - **模板库**：[grafana.com 仪表盘目录](https://grafana.com/grafana/dashboards)收录大量开箱模板（如 Node Exporter 全栈监控），导入时注意模板要求的最小 Grafana 版本。
 
 导入导出的本质都是同一份 JSON 模型，批量自动化见[HTTP API 与自动化](/docs/advanced/http-api/)。

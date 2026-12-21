@@ -10,13 +10,13 @@ order: 3
 
 ## Search：按服务与属性查找
 
-选择服务（resource 属性 `service.name`）、时间窗口，再叠加条件：最小延迟（min duration）、只看错误（**Only show traces with errors**）、属性过滤器。Tempo 新版本支持 TraceQL 风格的查询，例如：
+选择服务（resource 属性 `service.name`）、时间窗口，再叠加条件：最小延迟（min duration）、只看错误（**Only show traces with errors**）、属性过滤器。Tempo 支持 TraceQL 查询，例如：
 
 ```traceql
 { .http.status_code = 500 } && duration > 1s
 ```
 
-旧版本则以表单条件拼接为主；具体语法与入口随版本演进，以实际界面为准。
+13.2 起还可以按服务与 span 名称在结果内继续过滤（Trace filtering 与 Span filters），把慢链路缩到具体操作。
 
 ## 读懂一条链路
 

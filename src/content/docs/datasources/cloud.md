@@ -17,8 +17,8 @@ order: 7
 ## 凭证方式怎么选
 
 - **AWS CloudWatch**：静态 access key 最省事但最难治理；Grafana 跑在 EC2/ECS/EKS 上时，推荐挂 IAM 角色走 STS 临时凭证（配置里认证方式选 SDK Default）；跨账号场景再叠加 **Assume role ARN**，让集中部署的 Grafana 扮演各账号里的只读角色。
-- **Azure Monitor**：服务主体（tenant ID、client ID、secret/certificate）通用；跑在 Azure 上的 Grafana 可用**托管身份**免密；Kubernetes 环境可上 Workload Identity Federation。
-- **Google Cloud monitoring**：服务账号密钥文件最直接；GCP 上部署可用默认应用凭证（ADC），GKE 上推荐 Workload Identity 绑定服务账号。
+- **Azure Monitor**：服务主体（tenant ID、client ID、secret/certificate）通用；跑在 Azure 上的 Grafana 可用**托管身份**免密；Kubernetes 环境可上 Workload Identity Federation。13.2 起支持 Batch API，可合并多资源查询，减少面板刷新时的接口调用数。
+- **Google Cloud monitoring**：服务账号密钥文件最直接；GCP 上部署可用默认应用凭证（ADC），GKE 上推荐 Workload Identity 绑定服务账号；Grafana Cloud 中的 Google Cloud Monitoring 与 BigQuery 还支持 Workload Identity Federation，免除长期密钥。
 
 原则只有一条：给**只读监控权限**（如 AWS 的 `ReadOnlyAccess` 或窄到 CloudWatch 的自定义策略），并优先选择可自动轮换的身份形态。
 

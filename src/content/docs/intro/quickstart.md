@@ -11,7 +11,7 @@ order: 4
 ## 第一步：起 Grafana
 
 ```bash
-docker run -d -p 3000:3000 --name grafana grafana/grafana-oss:latest
+docker run -d -p 3000:3000 --name grafana grafana/grafana-oss:13.4.0
 ```
 
 浏览器打开 `http://localhost:3000`，用 `admin/admin` 登录，会提示修改密码——演示环境可以先跳过。
@@ -26,14 +26,14 @@ docker run -d -p 3000:3000 --name grafana grafana/grafana-oss:latest
 
 ## 第三步：第一个面板
 
-1. 左侧 **Dashboards → New → New dashboard**，点 **Add a visualization**。
+1. 左侧 **Dashboards → New → New dashboard**，点 **+ Add visualization**，再选 **Configure visualization**。
 2. 选择刚才的数据源，查询框输入：
 
    ```promql
    rate(process_cpu_seconds_total[5m])
    ```
 
-3. 右侧可视化类型选 **Time series**，点 **Apply**，再点右上角 **Save dashboard**，命名「我的第一块仪表盘」。
+3. 右侧可视化类型选 **Time series**，点 **Apply**，再点右上角 **Save**，命名「我的第一块仪表盘」。13.x 的侧边栏还会给出可视化建议与样式预设，初学阶段直接用默认样式即可。
 
 ## 第四步：让它会报警
 

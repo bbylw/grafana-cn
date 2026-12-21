@@ -13,7 +13,7 @@ order: 4
 Web 界面用 `admin` / `admin` 登录后会强制要求改密——别跳过。密码遗忘或需要脚本化重置时，用命令行：
 
 ```bash
-# 12.x 命令;旧版本发行包中为 grafana-cli,以实际安装为准
+# Grafana 13 命令；旧版 grafana-cli 已在 13.0 移除
 grafana cli admin reset-admin-password 'A-Strong-Passwd!'
 ```
 
@@ -42,7 +42,7 @@ openssl rand -hex 32   # 生成一次,分别赋给两个键
 docker run -d ... \
   -e "GF_SECURITY_SECRET_KEY=<生成值1>" \
   -e "GF_SECURITY_ENCRYPTION_SECRET_KEY=<生成值2>" \
-  grafana/grafana-oss:12.1.0
+  grafana/grafana-oss:13.4.0
 ```
 
 中途更换会使现有登录会话失效、已加密凭据不可读，务必在首次部署时定稿。
@@ -76,6 +76,7 @@ server {
 - 团队与文件夹级别做授权，而不是把 Admin 发出去省事，见[角色与权限](/docs/org/rbac/)。
 - 程序化调用一律用 **Service Account** 令牌，不要用人类账号的 API Key。
 - 企业环境把登录交给 SSO（OAuth / LDAP / SAML），见[认证与登录集成](/docs/org/auth/)。
+- 升级到 13.x 后可在插件目录安装 **Grafana Advisor**，运行一次实例健康与安全检查，先处理高优先级发现项。
 
 ## 6. 减少信息暴露与例行备份
 

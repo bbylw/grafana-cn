@@ -52,7 +52,7 @@ OSS 版没有内置的「N 分钟无人处理则换人」式升级编排；实�
 
 ## 下一步
 
-- 上游标签从哪来，看[告警规则](/docs/alerting/rules/)。
+- 路由用的标签从哪来，看[告警规则](/docs/alerting/rules/)。
 - 出口渠道怎么建，看[联系点](/docs/alerting/contact-points/)。
 - 临时消音与消息定制，读[静默与通知模板](/docs/alerting/silences-templates/)。
 - 全链路演练，见[指标与日志告警实战](/docs/alerting/in-practice/)。

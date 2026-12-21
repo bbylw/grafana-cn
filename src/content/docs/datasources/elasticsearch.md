@@ -33,6 +33,11 @@ level:"error" AND NOT env:"staging"
 
 字符串值含空格或特殊字符时加引号；`*` 通配符便利但放词首会拖慢查询。指标查询则是在查询栏之上叠聚合：例如 Count 聚合 + Date Histogram 分桶，再加一个按 `host.keyword` 的 Terms 拆线，等价于「每分钟每台主机的错误数」。
 
+Grafana 13.0 起，Elasticsearch 除 Lucene 查询类型外还提供两类更强的查询方式：
+
+- **Elasticsearch Query DSL**：把查询编辑器切到 **Code** 模式，直接写原生 DSL JSON，适合精确控制查询与超时时间。
+- **ES|QL 查询编辑器**：用 Elasticsearch 的管道查询语言写聚合、过滤与时间序列，支持独立的索引选择与自动补全；在查询类型里选择 ES|QL 即可进入专用编辑器。
+
 ## 日志模式实操
 
 在 Explore 选择该数据源、查询方式切到 Logs（较老的服务端版本可能不支持日志查询方式，以实际下拉为准），填好 Lucene 条件即可翻页看原文；点击某条日志可展开全部字段，字段旁的操作图标能把「此字段等于此值」追加进查询条件，逐层下钻。

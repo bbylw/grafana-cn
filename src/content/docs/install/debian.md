@@ -66,7 +66,7 @@ curl -s http://localhost:3000/api/health
 
 ```bash
 apt policy grafana
-sudo apt install grafana=12.1.0
+sudo apt install grafana=13.4.0
 ```
 
 > **注意：** 钉住具体版本号后，`apt upgrade` 不会再把 Grafana 升上去，升级需要显式执行，详见[升级与回滚](/docs/install/upgrade/)。

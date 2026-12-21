@@ -9,10 +9,10 @@
 
 | 依赖 | 版本 | 用途 |
 | --- | --- | --- |
-| [Astro](https://astro.build) | 7.2.9 | 静态站点(内容集合 + 动态路由) |
-| TypeScript | 7.0.2 | 组件与脚本类型 |
-| Tailwind CSS | 4.3.3(`@tailwindcss/vite`) | 样式 |
-| Bun | 1.4.0 | 包管理与运行 |
+| [Astro](https://astro.build) | 7.5.2 | 静态站点(内容集合 + 动态路由) |
+| TypeScript | 7.1.2 | 组件与脚本类型 |
+| Tailwind CSS | 4.3.5(`@tailwindcss/vite`) | 样式 |
+| Bun | 1.5.0 | 包管理与运行 |
 | Shiki(Astro 内置) | vitesse-light / vitesse-dark | 双主题代码高亮 |
 | @fontsource-variable | Newsreader / Inter / JetBrains Mono / Noto Serif SC | 字体自托管 |
 
@@ -63,8 +63,8 @@ docs-authoring.md            # 写作规范与全站文章清单(新增文章先
 
 ## 内容
 
-依据 [grafana.com/docs](https://grafana.com/docs/) 最新结构(Overview/Learn)整理的中文改写,以 Grafana 12.x 为基准;非逐句翻译,内容版权归 Grafana Labs。新增/修订文章请遵循 `docs-authoring.md`。
+依据 [grafana.com/docs](https://grafana.com/docs/) 最新结构(Overview/Learn)整理的中文改写,以 Grafana 13.4 为基准;非逐句翻译,内容版权归 Grafana Labs。新增/修订文章请遵循 `docs-authoring.md`。
 
 ## 部署
 
-`.github/workflows/deploy.yml`:push main → Bun 1.4.0 + Node 22 构建 → 产物 `dist` 发布到 GitHub Pages;自定义域由 `public/CNAME` 与 Pages 设置维持(https://grafana.ndjp.net,HTTPS 强制)。
+`.github/workflows/deploy.yml`:push main → Bun 1.5.0 + Node 22 构建 → 产物 `dist` 发布到 GitHub Pages;自定义域由 `public/CNAME` 与 Pages 设置维持(https://grafana.ndjp.net,HTTPS 强制)。

@@ -32,7 +32,7 @@ Loki 只索引标签、不索引日志内容，所以正确姿势是：**先用�
 
 ## 格式化工具
 
-日志面板顶部提供显示切换：**Default / Plain / Logfmt** 等，以及 **Prettify JSON**——JSON 日志一键缩进高亮。查询结果里出现的 **Detected fields**（自动探测的字段）可以直接点选成过滤条件，相当于轻量结构化查询；该能力较新，实例版本过旧时先升级再用。
+日志面板顶部提供显示切换：**Default / Plain / Logfmt** 等，以及 **Prettify JSON**——JSON 日志一键缩进高亮。查询结果里出现的 **Detected fields**（自动探测的字段）可以直接点选成过滤条件，相当于轻量结构化查询；在 13.x 中该能力已稳定可用，日志行是 JSON、logfmt 等可解析格式时展示最完整。
 
 ## 实时流（Live tail）
 

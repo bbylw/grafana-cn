@@ -70,6 +70,10 @@ contactPoints:
 - **Slack 收不到消息**：Token 对应的 Bot 没有被邀请进目标频道。
 - **Webhook 超时**：对端处理慢会拖住整个通知队列，接收端应尽快返回 2xx、异步处理业务。
 
+## 从 Alertmanager 配置导入
+
+已有 Prometheus 或 Mimir Alertmanager 配置的团队，不必从零在界面上重建联系点与路由树：Grafana 13.x 提供 Alertmanager 配置导入向导（公共预览，需开启 `alertingMigrationWizardUI` 功能开关）。导入分两步：先进入只读的**暂存**态，与现有 Grafana 告警资源并存，只有显式把规则路由到导入策略才会生效；确认无误后再**提升**为普通可编辑资源。整个导入不会修改或回写原 Alertmanager，适合先并行观察再切换。
+
 ## 下一步
 
 - 把联系点接进分发逻辑，读[通知策略与路由树](/docs/alerting/notification-policies/)。

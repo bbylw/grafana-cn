@@ -25,7 +25,7 @@ Grafana 让你可以查询、可视化、告警并理解你的指标数据，无
 
 Grafana 文档可在 [grafana.com/docs](https://grafana.com/docs/) 查阅。
 
-本仓库维护的中文文档站:https://grafana.ndjp.net(源码与写作规范见 [PROJECT.md](PROJECT.md)、[docs-authoring.md](docs-authoring.md))。
+源码与写作规范见 [PROJECT.md](PROJECT.md)、[docs-authoring.md](docs-authoring.md)。
 
 ## 贡献
 

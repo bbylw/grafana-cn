@@ -27,15 +27,15 @@ user = grafana
 password = ...
 ```
 
-## grafana-cli 日常管理
+## grafana cli 日常管理
 
 CLI 除插件外还提供账号急救：
 
 ```bash
 # 忘记 admin 密码时，在服务器本机重置
-grafana-cli admin reset-admin-password 'NewPassw0rd!'
+grafana cli admin reset-admin-password 'NewPassw0rd!'
 # 查看版本与帮助
-grafana-cli --version
+grafana cli --version
 ```
 
 ## 备份与恢复
@@ -55,7 +55,7 @@ systemctl start grafana-server
 
 ## 实例间迁移
 
-- **同引擎搬迁**：备份恢复即可；新旧版本不一致时，**先让目标实例跑低版本，升级动作放在数据落地之后**（见[升级与回滚](/docs/install/upgrade/)）。
+- **同引擎搬迁**：备份恢复即可；新旧版本不一致时，**先让目标实例跑低版本，升级动作放在数据落地之后**（见[升级与回滚](/docs/install/upgrade/)）。Grafana 13 首次启动会迁移文件夹与仪表盘到统一存储，迁移不可逆，升级前务必按[升级与回滚](/docs/install/upgrade/)完成停服备份。
 - **SQLite ↔ MySQL/Postgres 互转**：没有官方一键工具，社区做法是导出导入加字段适配，务必先在测试库演练。
 - **Kubernetes / Helm 场景**：Grafana 进程本身可换回「无状态」——仪表盘、数据源、告警全部走 Provisioning 文件进 Git，Helm values 管配置，迁移只是把 Chart 部署到新集群；仍有界面创建的对象时，为数据库 PVC 做快照或外挂 Postgres 备份。
 - **上云到 Grafana Cloud**：官方提供迁移 CLI（grafana-migrate），方向是本地 → Cloud，反向不受官方支持。

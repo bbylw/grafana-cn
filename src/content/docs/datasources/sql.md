@@ -6,7 +6,7 @@ order: 4
 
 ## 什么时候用 SQL 数据源
 
-订单、用户、账单这类业务数据往往就躺在关系库里，不值得为它们再同步一份到时序数据库。Grafana 内置 MySQL 与 PostgreSQL 数据源插件（同族的还有 MSSQL、SQLite、Oracle 等），支持直接写 SQL，也提供可视化查询构建器（Query builder）给不熟悉 SQL 的同事用。
+订单、用户、账单这类业务数据往往就躺在关系库里，不值得为它们再同步一份到时序数据库。Grafana 内置 MySQL、PostgreSQL、MSSQL、Oracle、IBM Db2 与 SQLite 等关系型数据源，支持直接写 SQL，也提供可视化查询构建器（Query builder）给不熟悉 SQL 的同事用。Grafana 13.x 中 Oracle 还支持 Easy Connect Plus 连接串，IBM Db2 可直接作为内置数据源选择。
 
 ## 连接配置
 

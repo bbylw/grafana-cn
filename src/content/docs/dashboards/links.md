@@ -14,7 +14,7 @@ order: 7
 
 ## 仪表盘链接
 
-入口在 **Dashboard settings → Links → Add link**：
+入口在 **Dashboard options → Dashboard controls** 侧边栏，选择 **Add link**（旧入口 **Dashboard settings → Links** 仍可用）：
 
 - **Type** 选 `Dashboard`（站内跳转，按 UID 选目标）或 `Link`（任意 URL）。
 - **Open in new tab** 控制是否新标签页打开。
@@ -41,7 +41,7 @@ https://prometheus.example.com/graph?g0.expr=rate%28http_requests_total%7Bservic
 
 ## 面板链接
 
-面板编辑页 **Panel options → Panel link** 添加；填好标题与 URL 后，面板标题变为超链接。URL 支持变量插值：
+面板编辑页 **Panel options → Links** 添加面板链接或数据链接；填好标题与 URL 后，面板标题变为超链接。URL 支持变量插值：
 
 ```text
 /d/abc123/service-detail?var-service=${query:pipe:name}

@@ -49,7 +49,7 @@ curl -s http://localhost:3000/api/health
 ```json
 {
   "database": true,
-  "version": "12.1.0",
+  "version": "13.4.0",
   "commit": "a1b2c3d4"
 }
 ```
@@ -73,21 +73,24 @@ Grafana 没有内置「维护模式」开关，通行的做法是：停服务，
 
 ## 图像渲染服务简述
 
-仪表盘快照、告警通知里的图片、分享时的 PDF 导出，都依赖独立的渲染服务（一个无头浏览器）：
+仪表盘快照、告警通知里的图片、分享时的 PDF 导出，都依赖独立的渲染服务（一个无头浏览器）。Grafana 13.0 已移除 image renderer 的插件形态支持，必须把渲染服务作为独立进程运行：
 
 ```bash
 docker run -d --name grafana-image-renderer \
   -p 8081:8000 grafana/grafana-image-renderer
 ```
 
-然后在配置里指过去：
+然后在 Grafana 配置里指向它，并设置一个非默认的 `renderer_token`：
 
 ```ini
 [rendering]
 server_url = http://localhost:8081/render
+renderer_token = <与渲染器侧一致的强随机 token>
 ```
 
-没有渲染服务时告警图片与 PDF 功能会降级，现象是提示渲染器不可用。
+渲染器侧也要配置同一个 token（具体环境变量名以所用渲染器版本的说明为准）。没有渲染服务或 token 不一致时，告警图片与 PDF 功能会降级或请求被拒绝，先看 Grafana 与渲染器两侧日志。
+
+> **提示：** Grafana 13.2 起支持导出实例自身的 traces 到文件；遇到跨数据源慢查询或前端加载慢，可在临时排障时开启导出，用 traces 定位耗时环节。
 
 ## 常见坑
 

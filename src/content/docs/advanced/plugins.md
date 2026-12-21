@@ -12,7 +12,7 @@ order: 1
 | 面板（Panel） | 新增一种可视化形式 | Pie Chart、Clock、Status |
 | 应用（App） | 打包数据源 + 面板 + 页面的整套场景 | k6、Pyroscope 等官方应用 |
 
-核心功能（折线/柱状/表格/Stat/Gauge 面板，Prometheus/Loki/InfluxDB/MySQL/PostgreSQL 数据源）都随发行版内置；插件的意义在于**扩展边界**，而不是补齐基本盘。
+核心功能（折线/柱状/表格/Stat/Gauge/Graphviz 面板，Prometheus/Loki/InfluxDB/MySQL/PostgreSQL 数据源）都随发行版内置；插件的意义在于**扩展边界**，而不是补齐基本盘。Grafana 13.0 起图像渲染器不再以插件形态提供，改为独立服务部署，见[日志、诊断与服务器管理](/docs/setup/logs-diagnostics/)。
 
 ## UI 安装
 
@@ -34,12 +34,12 @@ plugins = /var/lib/grafana/plugins
 
 ```bash
 # 安装指定插件（以 Pie Chart 为例）
-grafana-cli plugins install grafana-piechart-panel
+grafana cli plugins install grafana-piechart-panel
 # 查看已安装与远端可用列表
-grafana-cli plugins ls
-grafana-cli plugins list-remote
+grafana cli plugins ls
+grafana cli plugins list-remote
 # 升级全部已安装插件
-grafana-cli plugins update-all
+grafana cli plugins update-all
 ```
 
 > **注意：** 安装与卸载插件需要重启 Grafana 才能完全生效；插件目录要与数据目录一起纳入备份（见[迁移与备份](/docs/advanced/migrate-backup/)）。
@@ -57,6 +57,8 @@ allow_loading_unsigned_plugins = mycompany-datasource,mycompany-panel
 
 ## 推荐插件巡礼
 
+- **Grafana Advisor**：官方实例健康与安全检查插件，扫描仪表盘、数据源、插件与配置，生成可分享的报告并支持扩展自定义检查项；自托管实例升级到 13.x 后值得先跑一次。
+- **Grafana Assistant**：官方 AI 助手应用，自托管实例安装后连接 Grafana Cloud 栈即可使用精简能力，排查问题、生成查询与操作仪表盘，并遵循实例现有的 RBAC 与审计日志。
 - **Infinity**：把任意 JSON/CSV/XML API 变成数据源，接小众系统首选。
 - **Pie Chart**：内置饼图长期缺失时的补充，支持嵌套与交互。
 - **Clock**：倒计时与大屏挂钟，值班室电视墙常见。

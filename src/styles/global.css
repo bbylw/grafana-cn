@@ -402,14 +402,6 @@
   .doc-prose a:hover {
     color: var(--flame);
   }
-  /* 外链尾标 */
-  .doc-prose a[href^='http']::after {
-    content: '↗';
-    font-size: 0.78em;
-    margin-left: 0.15em;
-    vertical-align: 0.12em;
-  }
-
   .doc-prose ul,
   .doc-prose ol {
     margin: 1.1rem 0;

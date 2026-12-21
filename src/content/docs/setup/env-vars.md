@@ -29,7 +29,7 @@ docker run -d --name grafana -p 3000:3000 \
   -e "GF_SERVER_ROOT_URL=https://grafana.example.com/" \
   -e "GF_USERS_ALLOW_SIGN_UP=false" \
   -e "GF_LOG_LEVEL=info" \
-  grafana/grafana-oss:12.1.0
+  grafana/grafana-oss:13.4.0
 ```
 
 ## 在 Compose 里设置
@@ -37,7 +37,7 @@ docker run -d --name grafana -p 3000:3000 \
 ```yaml
 services:
   grafana:
-    image: grafana/grafana-oss:12.1.0
+    image: grafana/grafana-oss:13.4.0
     ports:
       - "3000:3000"
     volumes:

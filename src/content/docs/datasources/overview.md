@@ -15,9 +15,11 @@ order: 1
 | 指标 | Prometheus、InfluxDB、CloudWatch | 时间序列曲线、容量与 SLO |
 | 日志 | Loki、Elasticsearch、Cloud Logging | 排障检索、日志告警 |
 | 链路 | Tempo、Jaeger、Zipkin | 请求级调用链分析 |
-| SQL/NoSQL | MySQL、PostgreSQL、Graphite、Infinity | 业务表、任意 JSON/CSV 接口 |
+| SQL/NoSQL | MySQL、PostgreSQL、MSSQL、Oracle、IBM Db2、Graphite、Infinity | 业务表、任意 JSON/CSV 接口 |
 
 按信号类别浏览用法，可先读[探索指标](/docs/explore/explore-metrics/)与[探索日志](/docs/explore/explore-logs/)。
+
+Grafana 13.x 的数据源侧更新包括：Elasticsearch 同时支持原生 Query DSL 与 ES|QL 查询编辑器；Oracle 数据源支持 Easy Connect Plus 连接串；IBM Db2 作为内置数据源可直接接入；Azure Monitor 支持 Batch API 批量查询；Google Cloud Monitoring 与 BigQuery 在 Grafana Cloud 中支持 Workload Identity Federation。这些能力都沿用统一的连接、鉴权与 UID 管理方式。
 
 ## 添加数据源
 

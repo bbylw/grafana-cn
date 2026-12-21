@@ -16,7 +16,7 @@ order: 1
 
 ## 打开指标探索
 
-左侧栏 **Explore**，选择 Prometheus 数据源。页面三要素：右上角时间选择器、中部查询编辑器、下方结果区。
+左侧栏 **Explore**，选择 Prometheus 数据源。页面由右上角时间选择器、查询编辑器、结果区与查询侧边栏组成。Grafana 13.x 的侧边栏用卡片列出查询、表达式与变换，支持堆叠视图、多选批处理，以及 13.3 起更醒目的错误与提示；13.2 起还可在查看模式下打开 **View panel sidebar** 调整结果面板的布局（公共预览）。
 
 ## 代码模式与构建器
 
@@ -53,3 +53,4 @@ Exemplars 是挂在指标序列上的「样本点」：Prometheus 在存储开�
 - 日志侧的侦探桌，见[探索日志](/docs/explore/explore-logs/)。
 - 从 Exemplars 落地到链路，见[探索链路](/docs/explore/explore-traces/)。
 - 查询的沉淀与复用，见[查询构建器与保存的查询](/docs/explore/saved-queries/)。
+- 把排障过程写成图文记录：13.3 起的 **Notebooks**（公共预览，功能开关 `dashboard.notebooks`）可在同一文档里放文字说明、查询与可视化，并支持从 Explore 把面板加进笔记或让 Grafana Assistant 创建，适合交接与事故复盘。
